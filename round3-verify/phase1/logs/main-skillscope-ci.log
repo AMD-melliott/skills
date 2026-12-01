@@ -1,0 +1,5 @@
+[evals] OK: 1 skill folder(s) in shape.
+[evals] OK: 29 case(s) across 1 skill(s) plus 5 shared negative(s).
+[evals] OK: 0 internal reference(s) across 22 markdown file(s).
+[evals] 12 external URL(s) not fetched. `--external` checks them over the network.
+[evals] repo: /mnt/data/melliott/moat-testing/round3/phase1/wt-main  skills: .claude/skills/cuda-to-rocm

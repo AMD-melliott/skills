@@ -1,0 +1,4 @@
+llama rocm/dev-ubuntu-24.04:7.2.1-complete r721 fa
+llama-base rocm/dev-ubuntu-24.04:7.2.1-complete r721 fa
+llama-k0 rocm/dev-ubuntu-24.04:7.2.1-complete r721 fa
+llama-k1 rocm/dev-ubuntu-24.04:7.2.1-complete r721 fa

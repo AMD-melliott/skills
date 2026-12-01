@@ -1,0 +1,38 @@
+bringing up nodes...
+bringing up nodes...
+
+.............Fatal Python error: Segmentation fault
+
+Thread 0x00007d88d85ff6c0 (most recent call first):
+  <no Python frame>
+
+Thread 0x00007d934814c6c0 (most recent call first):
+  File "/opt/venv/lib/python3.12/site-packages/execnet/gateway_base.py", line 534 in read
+  File "/opt/venv/lib/python3.12/site-packages/execnet/gateway_base.py", line 567 in from_io
+  File "/opt/venv/lib/python3.12/site-packages/execnet/gateway_base.py", line 1160 in _thread_receiver
+  File "/opt/venv/lib/python3.12/site-packages/execnet/gateway_base.py", line 341 in run
+  File "/opt/venv/lib/python3.12/site-packages/execnet/gateway_base.py", line 411 in _perform_spawn
+
+Thread 0x00007d9348b41080 (most recent call first):
+  File "/opt/venv/lib/python3.12/site-packages/torch/autograd/graph.py", line 1072 in _engine_run_backward
+  File "/opt/venv/lib/python3.12/site-packages/torch/autograd/__init__.py", line 395 in backward
+  File "/opt/venv/lib/python3.12/site-packages/torch/_tensor.py", line 623 in backward
+  File "/work/p3/c1/p3d/tests/test_chamfer.py...[gw0] node down: Not properly terminated
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+____________________________ tests/test_chamfer.py _____________________________
+[gw0] linux -- Python 3.12.3 /opt/venv/bin/python3
+worker 'gw0' crashed while running 'tests/test_chamfer.py::TestChamfer::test_chamfer_vs_naive_pointcloud'
+=============================== warnings summary ===============================
+pytorch3d/renderer/opengl/__init__.py:19
+pytorch3d/renderer/opengl/__init__.py:19
+pytorch3d/renderer/opengl/__init__.py:19
+pytorch3d/renderer/opengl/__init__.py:19
+pytorch3d/renderer/opengl/__init__.py:19
+  /work/p3/c1/p3d/pytorch3d/renderer/opengl/__init__.py:19: UserWarning: Can't import EGL, not importing MeshRasterizerOpenGL. This might happen if your Python application imported OpenGL with a non-EGL backend before importing PyTorch3D, or if you don't have pyopengl installed as part of your Python distribution.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_chamfer.py::TestChamfer::test_chamfer_vs_naive_pointcloud
+1 failed, 17 passed, 5 warnings in 13.97s

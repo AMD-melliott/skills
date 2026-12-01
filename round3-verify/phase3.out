@@ -1,0 +1,204 @@
+=== RCCL fp8 probe 7.2.1
+   14 |   int rt = 0; hipRuntimeGetVersion(&rt);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+   14 |   int rt = 0; hipRuntimeGetVersion(&rt);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/rocm/lib/librccl.so
+/opt/rocm/lib/librccl.so.1
+CASE e4m3 sum rc=0 :: rccl 22707 hip runtime 70253211 dtype e4m3 op sum PASS first bytes 38 38 38 38 (input 0x38) 
+CASE e4m3 avg rc=134 :: :0:/longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/rocm-systems/projects/clr/hipamd/src/hip_global.cpp:109 : 962261576154 us:  Cannot find Symbol with name: _ZN12_GLOBAL__N_113oneRankReduceI13FuncPreMulSumI14__hip_fp8_e4m3EEEvPvS4_mmb.intern.d20f4bcfd52e7e7
+CASE e4m3 premulsum rc=2 :: rccl 22707 hip runtime 70253211 dtype e4m3 op premulsum FAIL ncclAllReduce(buf, buf, n, dt, op, comm, s) -> 4 (invalid argument (run with NCCL_DEBUG=WARN for details)) 
+CASE e5m2 sum rc=0 :: rccl 22707 hip runtime 70253211 dtype e5m2 op sum PASS first bytes 38 38 38 38 (input 0x38) 
+CASE e5m2 avg rc=134 :: :0:/longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/rocm-systems/projects/clr/hipamd/src/hip_global.cpp:109 : 962274714156 us:  Cannot find Symbol with name: _ZN12_GLOBAL__N_113oneRankReduceI13FuncPreMulSumI14__hip_fp8_e5m2EEEvPvS4_mmb.intern.d20f4bcfd52e7e7
+CASE e5m2 premulsum rc=2 :: rccl 22707 hip runtime 70253211 dtype e5m2 op premulsum FAIL ncclAllReduce(buf, buf, n, dt, op, comm, s) -> 4 (invalid argument (run with NCCL_DEBUG=WARN for details)) 
+=== all_reduce_bias 7.2.1
+build rc=0
+ALL dtypes/ops rc=134  oob-ok-lines=0
+BAD int8 sum rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 945: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD int8 prod rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 967: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD int8 max rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 989: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD int8 min rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1011: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD int8 avg rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1033: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD int8 mulsum rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1055: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD uint8 sum rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1077: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD uint8 prod rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1099: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD uint8 max rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1121: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD uint8 min rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1143: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD uint8 avg rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1165: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD uint8 mulsum rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1187: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD int32 sum rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1209: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD int32 prod rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1231: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD int32 max rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 17 FAILED  .. 94bea224def7 pid 1253: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD int32 min rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1275: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD int32 avg rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1297: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD int32 mulsum rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1319: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD uint32 sum rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1341: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD uint32 prod rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1363: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD uint32 max rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1385: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD uint32 min rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1407: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD uint32 avg rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1429: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD uint32 mulsum rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1451: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD int64 sum rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1473: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD int64 prod rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1495: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD int64 max rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 16 FAILED  .. 94bea224def7 pid 1517: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD int64 min rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1539: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD int64 avg rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1561: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD int64 mulsum rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1583: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD uint64 sum rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1605: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD uint64 prod rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1627: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD uint64 max rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 17 FAILED  .. 94bea224def7 pid 1649: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD uint64 min rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 17 FAILED  .. 94bea224def7 pid 1671: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD uint64 avg rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1693: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD uint64 mulsum rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1715: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD half sum rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1737: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD half prod rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1759: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD half max rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 17 FAILED  .. 94bea224def7 pid 1781: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD half min rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 17 FAILED  .. 94bea224def7 pid 1803: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD half avg rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1825: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD half mulsum rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1847: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD float sum rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1869: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD float prod rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1891: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD float max rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 17 FAILED  .. 94bea224def7 pid 1913: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD float min rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 16 FAILED  .. 94bea224def7 pid 1935: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD float avg rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1957: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD float mulsum rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 1979: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD double sum rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 2001: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD double prod rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 2023: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD double max rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 16 FAILED  .. 94bea224def7 pid 2045: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD double min rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 16 FAILED  .. 94bea224def7 pid 2067: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD double avg rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 2089: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD double mulsum rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 2111: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD bfloat16 sum rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 2133: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD bfloat16 prod rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 2155: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD bfloat16 max rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 17 FAILED  .. 94bea224def7 pid 2177: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD bfloat16 min rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 17 FAILED  .. 94bea224def7 pid 2199: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD bfloat16 avg rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 2221: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD bfloat16 mulsum rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 2243: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD fp8_e4m3 sum rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 2265: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD fp8_e4m3 max rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 17 FAILED  .. 94bea224def7 pid 2305: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD fp8_e4m3 min rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 2327: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD fp8_e4m3 avg rc=134 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  :0:/longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/rocm-systems/projects/clr/hipamd/src/hip_global.cpp:109 : 962596079646 us:  Cannot fin
+BAD fp8_e5m2 sum rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 2388: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD fp8_e5m2 max rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 17 FAILED  .. 94bea224def7 pid 2428: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD fp8_e5m2 min rc=7 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  # Out of bounds values : 18 FAILED  .. 94bea224def7 pid 2450: Test failure /work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2500 
+BAD fp8_e5m2 avg rc=134 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  :0:/longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/rocm-systems/projects/clr/hipamd/src/hip_global.cpp:109 : 962623195933 us:  Cannot fin
+per-case sweep done
+=== RCCL fp8 probe 10.1.0
+   14 |   int rt = 0; hipRuntimeGetVersion(&rt);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+   14 |   int rt = 0; hipRuntimeGetVersion(&rt);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/rocm/lib/librccl.so
+/opt/rocm/lib/librccl.so.1
+CASE e4m3 sum rc=0 :: rccl 23007 hip runtime 71626385 dtype e4m3 op sum PASS first bytes 38 38 38 38 (input 0x38) 
+CASE e4m3 avg rc=134 :: :0:/__w/rockrel/rockrel/rocm-systems/projects/clr/hipamd/src/hip_global.cpp:64  : 962634906033 us:  Cannot find Symbol with name: _ZN12_GLOBAL__N_113oneRankReduceI13FuncPreMulSumI14__hip_fp8_e4m3EEEvPvS4_S4_mmb 
+CASE e4m3 premulsum rc=134 :: :0:/__w/rockrel/rockrel/rocm-systems/projects/clr/hipamd/src/hip_global.cpp:64  : 962636205120 us:  Cannot find Symbol with name: _ZN12_GLOBAL__N_113oneRankReduceI13FuncPreMulSumI14__hip_fp8_e4m3EEEvPvS4_S4_mmb 
+CASE e5m2 sum rc=0 :: rccl 23007 hip runtime 71626385 dtype e5m2 op sum PASS first bytes 38 38 38 38 (input 0x38) 
+CASE e5m2 avg rc=134 :: :0:/__w/rockrel/rockrel/rocm-systems/projects/clr/hipamd/src/hip_global.cpp:64  : 962639075671 us:  Cannot find Symbol with name: _ZN12_GLOBAL__N_113oneRankReduceI13FuncPreMulSumI14__hip_fp8_e5m2EEEvPvS4_S4_mmb 
+CASE e5m2 premulsum rc=134 :: :0:/__w/rockrel/rockrel/rocm-systems/projects/clr/hipamd/src/hip_global.cpp:64  : 962640399702 us:  Cannot find Symbol with name: _ZN12_GLOBAL__N_113oneRankReduceI13FuncPreMulSumI14__hip_fp8_e5m2EEEvPvS4_S4_mmb 
+=== all_reduce_bias 10.1.0
+build rc=0
+ALL dtypes/ops rc=134  oob-ok-lines=0
+BAD fp8_e4m3 sum rc=134 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  :0:/__w/rockrel/rockrel/rocm-systems/projects/clr/hipamd/src/hip_global.cpp:64  : 962753816234 us:  Cannot find Symbol with name: _ZN12_GLOBAL__N_113oneRankReduceI7FuncSumI14__hip_
+BAD fp8_e4m3 max rc=134 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  :0:/__w/rockrel/rockrel/rocm-systems/projects/clr/hipamd/src/hip_global.cpp:64  : 962756777768 us:  Cannot find Symbol with name: _ZN12_GLOBAL__N_113oneRankReduceI10FuncMinMaxI14__
+BAD fp8_e4m3 min rc=134 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  :0:/__w/rockrel/rockrel/rocm-systems/projects/clr/hipamd/src/hip_global.cpp:64  : 962758072122 us:  Cannot find Symbol with name: _ZN12_GLOBAL__N_113oneRankReduceI10FuncMinMaxI14__
+BAD fp8_e4m3 avg rc=134 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  :0:/__w/rockrel/rockrel/rocm-systems/projects/clr/hipamd/src/hip_global.cpp:64  : 962759399170 us:  Cannot find Symbol with name: _ZN12_GLOBAL__N_113oneRankReduceI13FuncPreMulSumI1
+BAD fp8_e5m2 sum rc=134 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  :0:/__w/rockrel/rockrel/rocm-systems/projects/clr/hipamd/src/hip_global.cpp:64  : 962762326173 us:  Cannot find Symbol with name: _ZN12_GLOBAL__N_113oneRankReduceI7FuncSumI14__hip_
+BAD fp8_e5m2 max rc=134 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  :0:/__w/rockrel/rockrel/rocm-systems/projects/clr/hipamd/src/hip_global.cpp:64  : 962765264508 us:  Cannot find Symbol with name: _ZN12_GLOBAL__N_113oneRankReduceI10FuncMinMaxI14__
+BAD fp8_e5m2 min rc=134 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  :0:/__w/rockrel/rockrel/rocm-systems/projects/clr/hipamd/src/hip_global.cpp:64  : 962766564603 us:  Cannot find Symbol with name: _ZN12_GLOBAL__N_113oneRankReduceI10FuncMinMaxI14__
+BAD fp8_e5m2 avg rc=134 :: #       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  :0:/__w/rockrel/rockrel/rocm-systems/projects/clr/hipamd/src/hip_global.cpp:64  : 962767894930 us:  Cannot find Symbol with name: _ZN12_GLOBAL__N_113oneRankReduceI13FuncPreMulSumI1
+per-case sweep done
+=== RCCL fp8 probe 10.2.0
+   14 |   int rt = 0; hipRuntimeGetVersion(&rt);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+   14 |   int rt = 0; hipRuntimeGetVersion(&rt);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/rocm/lib/librccl.so
+/opt/rocm/lib/librccl.so.1
+CASE e4m3 sum rc=0 :: rccl 23203 hip runtime 71726434 dtype e4m3 op sum PASS first bytes 38 38 38 38 (input 0x38) 
+CASE e4m3 avg rc=0 :: rccl 23203 hip runtime 71726434 dtype e4m3 op avg PASS first bytes 38 38 38 38 (input 0x38) 
+CASE e4m3 premulsum rc=0 :: rccl 23203 hip runtime 71726434 dtype e4m3 op premulsum PASS first bytes 30 30 30 30 (input 0x38) 
+CASE e5m2 sum rc=0 :: rccl 23203 hip runtime 71726434 dtype e5m2 op sum PASS first bytes 38 38 38 38 (input 0x38) 
+CASE e5m2 avg rc=0 :: rccl 23203 hip runtime 71726434 dtype e5m2 op avg PASS first bytes 38 38 38 38 (input 0x38) 
+CASE e5m2 premulsum rc=0 :: rccl 23203 hip runtime 71726434 dtype e5m2 op premulsum PASS first bytes 34 34 34 34 (input 0x38) 
+=== all_reduce_bias 10.2.0
+build rc=0
+ALL dtypes/ops rc=0  oob-ok-lines=1
+per-case sweep done
+=== libhipcxx CAS, bundled hipccl 10.1.0
+hipccl: /opt/rocm/include/hipccl
+cuda::atomic_ref strong (libhipcxx) sizeof=1: 393216000 spurious failures of 524288000 CAS
+__hip_atomic_cas_strong            sizeof=1: 0 spurious failures of 524288000 CAS
+__hip_atomic_cas_weak              sizeof=1: 393216000 spurious failures of 524288000 CAS
+cuda::atomic_ref strong (libhipcxx) sizeof=2: 262144000 spurious failures of 524288000 CAS
+__hip_atomic_cas_strong            sizeof=2: 0 spurious failures of 524288000 CAS
+__hip_atomic_cas_weak              sizeof=2: 262144000 spurious failures of 524288000 CAS
+cuda::atomic_ref strong (libhipcxx) sizeof=4: 0 spurious failures of 524288000 CAS
+__hip_atomic_cas_strong            sizeof=4: 0 spurious failures of 524288000 CAS
+=== libhipcxx CAS, bundled hipccl 10.2.0
+hipccl: /opt/rocm/include/hipccl
+cuda::atomic_ref strong (libhipcxx) sizeof=1: 393216000 spurious failures of 524288000 CAS
+__hip_atomic_cas_strong            sizeof=1: 0 spurious failures of 524288000 CAS
+__hip_atomic_cas_weak              sizeof=1: 393216000 spurious failures of 524288000 CAS
+cuda::atomic_ref strong (libhipcxx) sizeof=2: 262144000 spurious failures of 524288000 CAS
+__hip_atomic_cas_strong            sizeof=2: 0 spurious failures of 524288000 CAS
+__hip_atomic_cas_weak              sizeof=2: 262144000 spurious failures of 524288000 CAS
+cuda::atomic_ref strong (libhipcxx) sizeof=4: 0 spurious failures of 524288000 CAS
+__hip_atomic_cas_strong            sizeof=4: 0 spurious failures of 524288000 CAS
+=== C1 torch 2.14.1+rocm7.2 (wheel-bundled ROCr)
+torch 2.14.1+rocm7.2 hip 7.2.53211 AMD Instinct MI300X
+STRESS t2141-rocm72 default procs=1: 0/3 processes crashed
+STRESS t2141-rocm72 default procs=2: 0/6 processes crashed
+/work/p3/c1/c1.sh: line 8:   708 Segmentation fault      (core dumped) $PY torch_only.py 20000 bwd > $L/stress-$lab-p$P-r$r-$p.log 2>&1
+/work/p3/c1/c1.sh: line 8:   711 Segmentation fault      (core dumped) $PY torch_only.py 20000 bwd > $L/stress-$lab-p$P-r$r-$p.log 2>&1
+/work/p3/c1/c1.sh: line 8:   709 Segmentation fault      (core dumped) $PY torch_only.py 20000 bwd > $L/stress-$lab-p$P-r$r-$p.log 2>&1
+/work/p3/c1/c1.sh: line 8:   710 Segmentation fault      (core dumped) $PY torch_only.py 20000 bwd > $L/stress-$lab-p$P-r$r-$p.log 2>&1
+/work/p3/c1/c1.sh: line 8:   981 Segmentation fault      (core dumped) $PY torch_only.py 20000 bwd > $L/stress-$lab-p$P-r$r-$p.log 2>&1
+/work/p3/c1/c1.sh: line 8:   982 Segmentation fault      (core dumped) $PY torch_only.py 20000 bwd > $L/stress-$lab-p$P-r$r-$p.log 2>&1
+/work/p3/c1/c1.sh: line 8:   983 Segmentation fault      (core dumped) $PY torch_only.py 20000 bwd > $L/stress-$lab-p$P-r$r-$p.log 2>&1
+/work/p3/c1/c1.sh: line 8:   984 Segmentation fault      (core dumped) $PY torch_only.py 20000 bwd > $L/stress-$lab-p$P-r$r-$p.log 2>&1
+/work/p3/c1/c1.sh: line 8:  1254 Segmentation fault      (core dumped) $PY torch_only.py 20000 bwd > $L/stress-$lab-p$P-r$r-$p.log 2>&1
+/work/p3/c1/c1.sh: line 8:  1257 Segmentation fault      (core dumped) $PY torch_only.py 20000 bwd > $L/stress-$lab-p$P-r$r-$p.log 2>&1
+/work/p3/c1/c1.sh: line 8:  1255 Segmentation fault      (core dumped) $PY torch_only.py 20000 bwd > $L/stress-$lab-p$P-r$r-$p.log 2>&1
+/work/p3/c1/c1.sh: line 8:  1256 Segmentation fault      (core dumped) $PY torch_only.py 20000 bwd > $L/stress-$lab-p$P-r$r-$p.log 2>&1
+STRESS t2141-rocm72 default procs=4: 12/12 processes crashed
+STRESS t2141-rocm72 rpr0 procs=4: 0/12 processes crashed
+PYTEST t2141-rocm72 -n 0 round 1 rc=0 :: 18 passed, 1 warning in 10.51s crashed-workers=0
+PYTEST t2141-rocm72 -n 0 round 2 rc=0 :: 18 passed, 1 warning in 8.80s crashed-workers=0
+PYTEST t2141-rocm72 -n 0 round 3 rc=0 :: 18 passed, 1 warning in 8.77s crashed-workers=0
+PYTEST t2141-rocm72 -n 2 round 1 rc=0 :: 18 passed, 2 warnings in 8.00s crashed-workers=0
+PYTEST t2141-rocm72 -n 2 round 2 rc=0 :: 18 passed, 2 warnings in 8.51s crashed-workers=0
+PYTEST t2141-rocm72 -n 2 round 3 rc=0 :: 18 passed, 2 warnings in 7.85s crashed-workers=0
+PYTEST t2141-rocm72 -n 4 round 1 rc=0 :: 18 passed, 4 warnings in 8.34s crashed-workers=0
+PYTEST t2141-rocm72 -n 4 round 2 rc=1 :: 1 failed, 17 passed, 5 warnings in 13.97s crashed-workers=3
+PYTEST t2141-rocm72 -n 4 round 3 rc=0 :: 18 passed, 4 warnings in 8.12s crashed-workers=0
+PYTEST t2141-rocm72 rpr0 -n 4 round 1 rc=0 :: 18 passed, 4 warnings in 7.32s crashed-workers=0
+PYTEST t2141-rocm72 rpr0 -n 4 round 2 rc=0 :: 18 passed, 4 warnings in 8.78s crashed-workers=0
+/work/p3/c1/c1.sh: line 20:  4605 Segmentation fault      (core dumped) $PY torch_only.py 20000 bwd > /dev/null 2>&1
+/work/p3/c1/c1.sh: line 20:  4606 Segmentation fault      (core dumped) $PY torch_only.py 20000 bwd > /dev/null 2>&1
+GDB try 1: no crash
+/work/p3/c1/c1.sh: line 19:  4892 Segmentation fault      (core dumped) $PY torch_only.py 20000 bwd > /dev/null 2>&1
+/work/p3/c1/c1.sh: line 20:  4893 Segmentation fault      (core dumped) $PY torch_only.py 20000 bwd > /dev/null 2>&1
+GDB try 2: no crash
+/work/p3/c1/c1.sh: line 20:  5181 Segmentation fault      (core dumped) $PY torch_only.py 20000 bwd > /dev/null 2>&1
+/work/p3/c1/c1.sh: line 20:  5182 Segmentation fault      (core dumped) $PY torch_only.py 20000 bwd > /dev/null 2>&1
+GDB try 3: no crash
+=== C1 torch 2.15.0+rocm10.0
+torch 2.15.0+rocm10.0 hip 7.15.26333 AMD Instinct MI300X
+STRESS t2150-rocm100 default procs=1: 0/3 processes crashed
+STRESS t2150-rocm100 default procs=2: 0/6 processes crashed
+STRESS t2150-rocm100 default procs=4: 0/12 processes crashed
+STRESS t2150-rocm100 rpr0 procs=4: 0/12 processes crashed
+=== C1 torch nightly rocm10.2
+torch 2.17.0.dev20261201+rocm10.2 hip 7.17.26434 AMD Instinct MI300X
+STRESS n-rocm10.2 default procs=1: 0/3 processes crashed
+STRESS n-rocm10.2 default procs=2: 0/6 processes crashed
+STRESS n-rocm10.2 default procs=4: 0/12 processes crashed
+STRESS n-rocm10.2 rpr0 procs=4: 0/12 processes crashed
+=== C1 torch nightly rocm10.1
+torch 2.17.0.dev20261201+rocm10.1 hip 7.16.26385 AMD Instinct MI300X
+STRESS n-rocm10.1 default procs=1: 0/3 processes crashed
+STRESS n-rocm10.1 default procs=2: 0/6 processes crashed
+STRESS n-rocm10.1 default procs=4: 0/12 processes crashed
+STRESS n-rocm10.1 rpr0 procs=4: 0/12 processes crashed
+=== PHASE3 DONE

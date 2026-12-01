@@ -1,0 +1,40 @@
+    
+    * hip: change width == 32 to ds_swizzle
+    
+    * hip: when lane0 only is used, handle fast warp_reduce_sum
+    
+    * hip: ds swizzle static assert
+    
+    * hip: typo
+    
+    * hip: extend to warp_reduce_sum(float2 a)
+    
+    * hip: small comment mmvf.cu to avoid concurrent shared memory writes in MMVF, extends lane0 to block_size > warp_size
+    
+    * hip: add mmvq to warp_reduce_sum lane0 only
+    
+    * Update ggml/src/ggml-cuda/common.cuh
+    
+    Co-authored-by: Johannes Gäßler <johannesg@5d6.de>
+    
+    ---------
+    
+    Co-authored-by: thelittlefireman <thelittlefireman3@gmail.com>
+    Co-authored-by: thelittlefireman <5165783+thelittlefireman@users.noreply.github.com>
+    Co-authored-by: Johannes Gäßler <johannesg@5d6.de>
+
+ ggml/src/ggml-cuda/common.cuh            | 65 +++++++++++++++++++++++---------
+ ggml/src/ggml-cuda/count-equal.cu        |  2 +-
+ ggml/src/ggml-cuda/cross-entropy-loss.cu |  2 +-
+ ggml/src/ggml-cuda/fattn-vec.cuh         |  2 +-
+ ggml/src/ggml-cuda/gated_delta_net.cu    |  4 +-
+ ggml/src/ggml-cuda/lightning-indexer.cu  |  2 +-
+ ggml/src/ggml-cuda/mmvf.cu               | 19 ++++++----
+ ggml/src/ggml-cuda/mmvq.cu               |  9 +++--
+ ggml/src/ggml-cuda/norm.cu               |  4 +-
+ ggml/src/ggml-cuda/quantize.cu           |  4 +-
+ ggml/src/ggml-cuda/ssm-scan.cu           |  2 +-
+ ggml/src/ggml-cuda/vendors/hip.h         | 30 +++++++++++++++
+ ggml/src/ggml-cuda/wkv.cu                |  2 +-
+ 13 files changed, 105 insertions(+), 42 deletions(-)
+bisect found first bad commit

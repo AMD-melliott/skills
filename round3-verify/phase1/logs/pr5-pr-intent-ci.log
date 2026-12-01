@@ -1,0 +1,7 @@
+pr-intent: INFRA -- changes MOAT itself, not one port (branch 'cuda-to-rocm/x')
+    .claude/skills/cuda-to-rocm/SKILL.md
+    .claude/skills/cuda-to-rocm/evals/evals.json
+    .claude/skills/cuda-to-rocm/references/build-cmake-link.md
+    .claude/skills/cuda-to-rocm/references/index.md
+    .claude/skills/cuda-to-rocm/references/validation.md
+  title: ok -- 'cuda-to-rocm: validate a fresh copy of the port, not the working tree'

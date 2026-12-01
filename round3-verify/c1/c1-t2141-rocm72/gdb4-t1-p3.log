@@ -1,0 +1,660 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+[New Thread 0x7ffe695ff6c0 (LWP 65)]
+[New Thread 0x7ffde1bff6c0 (LWP 68)]
+[New Thread 0x7ffde13fe6c0 (LWP 69)]
+[New Thread 0x7ffde0bfd6c0 (LWP 70)]
+[New Thread 0x7ffde03fc6c0 (LWP 71)]
+[New Thread 0x7ffddfbfb6c0 (LWP 72)]
+[New Thread 0x7ffddf3fa6c0 (LWP 73)]
+[New Thread 0x7ffddebf96c0 (LWP 75)]
+[New Thread 0x7ffdde3f86c0 (LWP 77)]
+[New Thread 0x7ffdddbf76c0 (LWP 79)]
+[New Thread 0x7ffddd3f66c0 (LWP 81)]
+[New Thread 0x7ffddcbf56c0 (LWP 83)]
+[New Thread 0x7ffddc3f46c0 (LWP 85)]
+[New Thread 0x7ffddbbf36c0 (LWP 87)]
+[New Thread 0x7ffddb3f26c0 (LWP 89)]
+[New Thread 0x7ffddabf16c0 (LWP 91)]
+[New Thread 0x7ffdda3f06c0 (LWP 93)]
+[New Thread 0x7ffdd9bef6c0 (LWP 95)]
+[New Thread 0x7ffdd93ee6c0 (LWP 97)]
+[New Thread 0x7ffdd8bed6c0 (LWP 98)]
+[New Thread 0x7ffdd83ec6c0 (LWP 100)]
+[New Thread 0x7ffdd7beb6c0 (LWP 102)]
+[New Thread 0x7ffdd73ea6c0 (LWP 104)]
+[New Thread 0x7ffdd6be96c0 (LWP 106)]
+[New Thread 0x7ffdd63e86c0 (LWP 108)]
+[New Thread 0x7ffdd5be76c0 (LWP 110)]
+[New Thread 0x7ffdd53e66c0 (LWP 113)]
+[New Thread 0x7ffdd4be56c0 (LWP 116)]
+[New Thread 0x7ffdd43e46c0 (LWP 118)]
+[New Thread 0x7ffdd3be36c0 (LWP 121)]
+[New Thread 0x7ffdd33e26c0 (LWP 123)]
+[New Thread 0x7ffdd2be16c0 (LWP 125)]
+[New Thread 0x7ffdd23e06c0 (LWP 127)]
+[New Thread 0x7ffdd1bdf6c0 (LWP 130)]
+[New Thread 0x7ffdd13de6c0 (LWP 132)]
+[New Thread 0x7ffdd0bdd6c0 (LWP 135)]
+[New Thread 0x7ffdd03dc6c0 (LWP 137)]
+[New Thread 0x7ffdcfbdb6c0 (LWP 140)]
+[New Thread 0x7ffdcf3da6c0 (LWP 143)]
+[New Thread 0x7ffdcebd96c0 (LWP 144)]
+[New Thread 0x7ffdce3d86c0 (LWP 147)]
+[New Thread 0x7ffdcdbd76c0 (LWP 150)]
+[New Thread 0x7ffdcd3d66c0 (LWP 152)]
+[New Thread 0x7ffdccbd56c0 (LWP 155)]
+[New Thread 0x7ffdcc3d46c0 (LWP 157)]
+[New Thread 0x7ffdcbbd36c0 (LWP 162)]
+[New Thread 0x7ffdcb3d26c0 (LWP 169)]
+[New Thread 0x7ffdcabd16c0 (LWP 173)]
+[New Thread 0x7ffdca3d06c0 (LWP 177)]
+[New Thread 0x7ffdc9bcf6c0 (LWP 193)]
+[New Thread 0x7ffdc93ce6c0 (LWP 195)]
+[New Thread 0x7ffdc8bcd6c0 (LWP 196)]
+[New Thread 0x7ffdc83cc6c0 (LWP 198)]
+[New Thread 0x7ffdc7bcb6c0 (LWP 201)]
+[New Thread 0x7ffdc73ca6c0 (LWP 203)]
+[New Thread 0x7ffdc6bc96c0 (LWP 204)]
+[New Thread 0x7ffdc63c86c0 (LWP 210)]
+[New Thread 0x7ffdc5bc76c0 (LWP 232)]
+[New Thread 0x7ffdc53c66c0 (LWP 236)]
+[New Thread 0x7ffdc4bc56c0 (LWP 241)]
+[New Thread 0x7ffdc43c46c0 (LWP 253)]
+[New Thread 0x7ffdc3bc36c0 (LWP 254)]
+[New Thread 0x7ffdc33c26c0 (LWP 257)]
+[New Thread 0x7ffdc2bc16c0 (LWP 259)]
+[New Thread 0x7ffdbf3ff6c0 (LWP 320)]
+[New Thread 0x7ffdbebfe6c0 (LWP 321)]
+[New Thread 0x7ffdbe0ff6c0 (LWP 322)]
+[Thread 0x7ffdbe0ff6c0 (LWP 322) exited]
+
+Thread 1 "python3" received signal SIGSEGV, Segmentation fault.
+0x00007fff4bab71ec in c10::TensorImpl::requires_grad() const () from /opt/venv/lib/python3.12/site-packages/torch/lib/libc10.so
+From                To                  Syms Read   Shared Object Library
+0x00007ffff7fc6000  0x00007ffff7ff0195  Yes (*)     /lib64/ld-linux-x86-64.so.2
+0x00007ffff7edf420  0x00007ffff7f5d3a6  Yes (*)     /lib/x86_64-linux-gnu/libm.so.6
+0x00007ffff7eb5260  0x00007ffff7ec6c40  Yes (*)     /lib/x86_64-linux-gnu/libz.so.1
+0x00007ffff7e8b210  0x00007ffff7ea7473  Yes (*)     /lib/x86_64-linux-gnu/libexpat.so.1
+0x00007ffff7c9d800  0x00007ffff7e24d39  Yes (*)     /lib/x86_64-linux-gnu/libc.so.6
+0x00007ffff79954c0  0x00007ffff79a5575  Yes (*)     /usr/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+0x00007ffff797f460  0x00007ffff798507a  Yes (*)     /lib/x86_64-linux-gnu/libffi.so.8
+0x00007ffff76435c0  0x00007ffff764546f  Yes (*)     /usr/lib/python3.12/lib-dynload/_bz2.cpython-312-x86_64-linux-gnu.so
+0x00007ffff762f280  0x00007ffff763bff3  Yes (*)     /lib/x86_64-linux-gnu/libbz2.so.1.0
+0x00007ffff7623940  0x00007ffff7627379  Yes (*)     /usr/lib/python3.12/lib-dynload/_lzma.cpython-312-x86_64-linux-gnu.so
+0x00007ffff75f1400  0x00007ffff76125cf  Yes (*)     /lib/x86_64-linux-gnu/liblzma.so.5
+0x00007ffff75e36a0  0x00007ffff75e960d  Yes (*)     /usr/lib/python3.12/lib-dynload/_json.cpython-312-x86_64-linux-gnu.so
+0x00007ffff798a040  0x00007ffff798a0f9  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_global_deps.so
+0x00007ffff74d8040  0x00007ffff74d8105  Yes (*)     /lib/x86_64-linux-gnu/libpthread.so.0
+0x00007ffff74d3040  0x00007ffff74d3105  Yes (*)     /lib/x86_64-linux-gnu/libdl.so.2
+0x00007ffff70092a0  0x00007ffff702d3a2  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libgomp.so.1
+0x00007ffff74dd050  0x00007ffff74dd115  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/_C.cpython-312-x86_64-linux-gnu.so
+0x00007ffff5858230  0x00007ffff67a9640  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so
+0x00007ffff74be3d0  0x00007ffff74cb833  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libtorch.so
+0x00007ffff74b13c0  0x00007ffff74b4661  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libshm.so
+0x00007ffff74aa050  0x00007ffff74aa2a8  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libroctx64.so
+0x00007fffe100c500  0x00007ffff1df71b0  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so
+0x00007fffbfe51170  0x00007fffc34c55e2  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_hip.so
+0x00007fffbf036690  0x00007fffbf0a56e7  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libc10_hip.so
+0x00007fffb0d3c640  0x00007fffbd0b07a4  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libMIOpen.so
+0x00007fff7da809d0  0x00007fff7e867074  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/librocsolver.so
+0x00007fff4ba67510  0x00007fff4bb257b3  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libc10.so
+0x00007fff4a0e2660  0x00007fff4a4f327b  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libamdhip64.so
+0x00007fff49ee45c0  0x00007fff4a023ce2  Yes (*)     /lib/x86_64-linux-gnu/libstdc++.so.6
+0x00007ffff747a780  0x00007ffff749d745  Yes (*)     /lib/x86_64-linux-gnu/libgcc_s.so.1
+0x00007ffff7472080  0x00007ffff74722b1  Yes (*)     /lib/x86_64-linux-gnu/librt.so.1
+0x00007fff496821c0  0x00007fff49ceed70  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/librocprofiler-sdk.so
+0x00007fff49527550  0x00007fff495c14a4  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_rocshmem.so
+0x00007fff4937ead0  0x00007fff493a9175  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libhiprtc.so
+0x00007fff492c0c20  0x00007fff49315c10  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libhipblas.so
+0x00007ffff745f4b0  0x00007ffff7468f84  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libhipfft.so
+0x00007ffff7453040  0x00007ffff7453788  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libhiprand.so
+0x00007fff49256f20  0x00007fff4926fe0f  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libhipsparse.so
+0x00007fff49206480  0x00007fff49229338  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libhipsolver.so
+0x00007fff48e3efe0  0x00007fff4919aa84  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libhipsparselt.so
+0x00007fff436e8da0  0x00007fff43dc3207  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libaotriton_v2.so.0.13.0
+0x00007fff432d5a50  0x00007fff43405794  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/librccl.so
+0x00007fff20257e50  0x00007fff211b5560  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/librocblas.so
+0x00007fff1dc79b30  0x00007fff1e0c1840  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libhipblaslt.so
+0x00007fff1ac25400  0x00007fff1d5eb7b4  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libmagma.so
+0x00007ffec7a48400  0x00007ffec7aee7b2  Yes (*)     /lib/x86_64-linux-gnu/libzstd.so.1
+0x00007ffebe5f8840  0x00007ffec4aefc24  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libamd_comgr.so
+0x00007ffff744c140  0x00007ffff744c478  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/librocm-core.so
+0x00007ffebdc03ac0  0x00007ffebdc08a87  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libnuma.so.1
+0x00007ffebe02bdd0  0x00007ffebe0a9584  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/librocprofiler-register.so
+0x00007ffebd822540  0x00007ffebd940da0  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libhsa-runtime64.so
+0x00007ffff7442180  0x00007ffff744531c  Yes (*)     /lib/x86_64-linux-gnu/libatomic.so.1
+0x00007ffebd75e140  0x00007ffebd7d6d45  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libhsa-amd-aqlprofile64.so
+0x00007ffff7430630  0x00007ffff7439cd8  Yes         /opt/venv/lib/python3.12/site-packages/torch/lib/libdrm.so.2
+0x00007ffff7421520  0x00007ffff7426045  Yes         /opt/venv/lib/python3.12/site-packages/torch/lib/libdrm_amdgpu.so.1
+0x00007ffebd215e80  0x00007ffebd26b910  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libdw.so.1
+0x00007ffebc8ee630  0x00007ffebd1ca524  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/librocfft.so
+0x00007ffeba91aae0  0x00007ffebb67e1c4  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/librocrand.so
+0x00007ffe893c1980  0x00007ffe8b833664  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/librocsparse.so
+0x00007ffe6c049110  0x00007ffe6c1306c8  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/librocm_smi64.so
+0x00007ffe6a47f340  0x00007ffe6ba50b80  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/librocroller.so
+0x00007ffe69603660  0x00007ffe69613e7f  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libelf.so.1
+0x00007ffe68803ac0  0x00007ffe68808a87  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libnuma.so
+0x00007ffe63674500  0x00007ffe63e26a61  Yes (*)     /opt/venv/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so
+0x00007ffe6206d800  0x00007ffe6339ff50  Yes (*)     /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+0x00007ffe6821d570  0x00007ffe6844da7b  Yes (*)     /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libgfortran-83c28eba-468e71e5.so.5.0.0
+0x00007ffe61c028d0  0x00007ffe61c2a30d  Yes (*)     /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libquadmath-2284e583-a9307bba.so.0.0.0
+0x00007ffff74a50a0  0x00007ffff74a51e9  Yes (*)     /usr/lib/python3.12/lib-dynload/_contextvars.cpython-312-x86_64-linux-gnu.so
+0x00007ffff774ea00  0x00007ffff77724d0  Yes (*)     /opt/venv/lib/python3.12/site-packages/numpy/linalg/_umath_linalg.cpython-312-x86_64-linux-gnu.so
+0x00007ffff74176e0  0x00007ffff7419917  Yes (*)     /usr/lib/python3.12/lib-dynload/mmap.cpython-312-x86_64-linux-gnu.so
+0x00007ffff7410480  0x00007ffff7411316  Yes (*)     /usr/lib/python3.12/lib-dynload/_queue.cpython-312-x86_64-linux-gnu.so
+0x00007ffebd6bec80  0x00007ffebd6c3f80  Yes (*)     /usr/lib/python3.12/lib-dynload/_hashlib.cpython-312-x86_64-linux-gnu.so
+0x00007ffdc1962000  0x00007ffdc1c931b2  Yes (*)     /lib/x86_64-linux-gnu/libcrypto.so.3
+0x00007ffebd697850  0x00007ffebd6a1803  Yes (*)     /usr/lib/python3.12/lib-dynload/_ssl.cpython-312-x86_64-linux-gnu.so
+0x00007ffe68c76ed0  0x00007ffe68cd4712  Yes (*)     /lib/x86_64-linux-gnu/libssl.so.3
+0x00007ffff7409560  0x00007ffff740a7b1  Yes (*)     /usr/lib/python3.12/lib-dynload/_multiprocessing.cpython-312-x86_64-linux-gnu.so
+0x00007ffebe00c240  0x00007ffebe00c5d0  Yes (*)     /usr/lib/python3.12/lib-dynload/_posixshmem.cpython-312-x86_64-linux-gnu.so
+0x00007ffebd672a20  0x00007ffebd67a8d0  Yes (*)     /usr/lib/python3.12/lib-dynload/_asyncio.cpython-312-x86_64-linux-gnu.so
+0x00007ffebd62ca50  0x00007ffebd64a7a7  Yes (*)     /opt/venv/lib/python3.12/site-packages/torch/lib/libcaffe2_nvrtc.so
+(*): Shared library is missing debugging information.
+#0  0x00007fff4bab71ec in c10::TensorImpl::requires_grad() const () from /opt/venv/lib/python3.12/site-packages/torch/lib/libc10.so
+#1  0x00007fffe53c513f in torch::autograd::VariableType::(anonymous namespace)::select_int(c10::DispatchKeySet, at::Tensor const&, long, c10::SymInt) () from /opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so
+#2  0x00007fffe53c581b in c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (c10::DispatchKeySet, at::Tensor const&, long, c10::SymInt), &torch::autograd::VariableType::(anonymous namespace)::select_int>, at::Tensor, c10::guts::typelist::typelist<c10::DispatchKeySet, at::Tensor const&, long, c10::SymInt> >, at::Tensor (c10::DispatchKeySet, at::Tensor const&, long, c10::SymInt)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, long, c10::SymInt) () from /opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so
+#3  0x00007fffe2c739dd in at::_ops::select_int::call(at::Tensor const&, long, c10::SymInt) () from /opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so
+#4  0x00007ffff5f4bdcb in at::indexing::impl::applySelect(at::Tensor const&, long, c10::SymInt, long, c10::Device const&, std::optional<c10::ArrayRef<c10::SymInt> > const&) [clone .isra.0] () from /opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so
+#5  0x00007ffff5f53c5f in at::indexing::get_item(at::Tensor const&, c10::ArrayRef<at::indexing::TensorIndex> const&, bool) () from /opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so
+#6  0x00007ffff5f4e895 in torch::autograd::THPVariable_getitem(_object*, _object*) () from /opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so
+#7  0x00000000005d7ef4 in _PyEval_EvalFrameDefault ()
+#8  0x00000000005d55eb in PyEval_EvalCode ()
+#9  0x0000000000608852 in ?? ()
+#10 0x00000000006b50d3 in ?? ()
+#11 0x00000000006b4e3a in _PyRun_SimpleFileObject ()
+#12 0x00000000006b4c6f in _PyRun_AnyFileObject ()
+#13 0x00000000006bccd5 in Py_RunMain ()
+#14 0x00000000006bc7bd in Py_BytesMain ()
+#15 0x00007ffff7c9f1ca in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#16 0x00007ffff7c9f28b in __libc_start_main () from /lib/x86_64-linux-gnu/libc.so.6
+#17 0x0000000000657a05 in _start ()
+
+Thread 67 (Thread 0x7ffdbebfe6c0 (LWP 321) "python3"):
+#0  0x00007ffff7d99e1d in ioctl () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffebd9352b0 in hsakmt_ioctl () from /opt/venv/lib/python3.12/site-packages/torch/lib/libhsa-runtime64.so
+#2  0x00007ffebd92af53 in hsaKmtWaitOnMultipleEvents_ExtCtx () from /opt/venv/lib/python3.12/site-packages/torch/lib/libhsa-runtime64.so
+#3  0x00007ffebd8ae999 in rocr::core::Signal::WaitAnyExceptions(unsigned int, hsa_signal_s const*, hsa_signal_condition_t const*, long const*, long*) () from /opt/venv/lib/python3.12/site-packages/torch/lib/libhsa-runtime64.so
+#4  0x00007ffebd88a248 in rocr::core::Runtime::AsyncEventsLoop(void*) () from /opt/venv/lib/python3.12/site-packages/torch/lib/libhsa-runtime64.so
+#5  0x00007ffebd8e64dd in rocr::os::ThreadTrampoline(void*) () from /opt/venv/lib/python3.12/site-packages/torch/lib/libhsa-runtime64.so
+#6  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#7  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 66 (Thread 0x7ffdbf3ff6c0 (LWP 320) "python3"):
+#0  0x00007ffff7d99e1d in ioctl () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffebd9352b0 in hsakmt_ioctl () from /opt/venv/lib/python3.12/site-packages/torch/lib/libhsa-runtime64.so
+#2  0x00007ffebd92af53 in hsaKmtWaitOnMultipleEvents_ExtCtx () from /opt/venv/lib/python3.12/site-packages/torch/lib/libhsa-runtime64.so
+#3  0x00007ffebd889e7b in rocr::core::Runtime::AsyncEventsLoop(void*) () from /opt/venv/lib/python3.12/site-packages/torch/lib/libhsa-runtime64.so
+#4  0x00007ffebd8e64dd in rocr::os::ThreadTrampoline(void*) () from /opt/venv/lib/python3.12/site-packages/torch/lib/libhsa-runtime64.so
+#5  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#6  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 65 (Thread 0x7ffdc2bc16c0 (LWP 259) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 64 (Thread 0x7ffdc33c26c0 (LWP 257) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 63 (Thread 0x7ffdc3bc36c0 (LWP 254) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 62 (Thread 0x7ffdc43c46c0 (LWP 253) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 61 (Thread 0x7ffdc4bc56c0 (LWP 241) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 60 (Thread 0x7ffdc53c66c0 (LWP 236) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 59 (Thread 0x7ffdc5bc76c0 (LWP 232) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 58 (Thread 0x7ffdc63c86c0 (LWP 210) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 57 (Thread 0x7ffdc6bc96c0 (LWP 204) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 56 (Thread 0x7ffdc73ca6c0 (LWP 203) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 55 (Thread 0x7ffdc7bcb6c0 (LWP 201) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 54 (Thread 0x7ffdc83cc6c0 (LWP 198) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 53 (Thread 0x7ffdc8bcd6c0 (LWP 196) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 52 (Thread 0x7ffdc93ce6c0 (LWP 195) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 51 (Thread 0x7ffdc9bcf6c0 (LWP 193) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 50 (Thread 0x7ffdca3d06c0 (LWP 177) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 49 (Thread 0x7ffdcabd16c0 (LWP 173) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 48 (Thread 0x7ffdcb3d26c0 (LWP 169) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 47 (Thread 0x7ffdcbbd36c0 (LWP 162) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 46 (Thread 0x7ffdcc3d46c0 (LWP 157) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 45 (Thread 0x7ffdccbd56c0 (LWP 155) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 44 (Thread 0x7ffdcd3d66c0 (LWP 152) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 43 (Thread 0x7ffdcdbd76c0 (LWP 150) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 42 (Thread 0x7ffdce3d86c0 (LWP 147) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 41 (Thread 0x7ffdcebd96c0 (LWP 144) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 40 (Thread 0x7ffdcf3da6c0 (LWP 143) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 39 (Thread 0x7ffdcfbdb6c0 (LWP 140) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 38 (Thread 0x7ffdd03dc6c0 (LWP 137) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 37 (Thread 0x7ffdd0bdd6c0 (LWP 135) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 36 (Thread 0x7ffdd13de6c0 (LWP 132) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 35 (Thread 0x7ffdd1bdf6c0 (LWP 130) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 34 (Thread 0x7ffdd23e06c0 (LWP 127) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 33 (Thread 0x7ffdd2be16c0 (LWP 125) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 32 (Thread 0x7ffdd33e26c0 (LWP 123) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 31 (Thread 0x7ffdd3be36c0 (LWP 121) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 30 (Thread 0x7ffdd43e46c0 (LWP 118) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 29 (Thread 0x7ffdd4be56c0 (LWP 116) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 28 (Thread 0x7ffdd53e66c0 (LWP 113) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 27 (Thread 0x7ffdd5be76c0 (LWP 110) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 26 (Thread 0x7ffdd63e86c0 (LWP 108) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 25 (Thread 0x7ffdd6be96c0 (LWP 106) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 24 (Thread 0x7ffdd73ea6c0 (LWP 104) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 23 (Thread 0x7ffdd7beb6c0 (LWP 102) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 22 (Thread 0x7ffdd83ec6c0 (LWP 100) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 21 (Thread 0x7ffdd8bed6c0 (LWP 98) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 20 (Thread 0x7ffdd93ee6c0 (LWP 97) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 19 (Thread 0x7ffdd9bef6c0 (LWP 95) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 18 (Thread 0x7ffdda3f06c0 (LWP 93) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 17 (Thread 0x7ffddabf16c0 (LWP 91) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 16 (Thread 0x7ffddb3f26c0 (LWP 89) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 15 (Thread 0x7ffddbbf36c0 (LWP 87) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 14 (Thread 0x7ffddc3f46c0 (LWP 85) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 13 (Thread 0x7ffddcbf56c0 (LWP 83) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 12 (Thread 0x7ffddd3f66c0 (LWP 81) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 11 (Thread 0x7ffdddbf76c0 (LWP 79) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 10 (Thread 0x7ffdde3f86c0 (LWP 77) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 9 (Thread 0x7ffddebf96c0 (LWP 75) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 8 (Thread 0x7ffddf3fa6c0 (LWP 73) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 7 (Thread 0x7ffddfbfb6c0 (LWP 72) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 6 (Thread 0x7ffde03fc6c0 (LWP 71) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 5 (Thread 0x7ffde0bfd6c0 (LWP 70) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 4 (Thread 0x7ffde13fe6c0 (LWP 69) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 3 (Thread 0x7ffde1bff6c0 (LWP 68) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007ffe623fcad3 in blas_thread_server () from /opt/venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-f48b354e.so
+#3  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 2 (Thread 0x7ffe695ff6c0 (LWP 65) "python3"):
+#0  0x00007ffff7d0dd71 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007ffff7d107ed in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007fff49ef8047 in std::condition_variable::wait(std::unique_lock<std::mutex>&) () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#3  0x00007fff49ce153f in PTL::ThreadPool::execute_thread(PTL::VUserTaskQueue*) () from /opt/venv/lib/python3.12/site-packages/torch/lib/librocprofiler-sdk.so
+#4  0x00007fff49ce1b3c in PTL::ThreadPool::start_thread(PTL::ThreadPool*, std::vector<std::shared_ptr<PTL::ThreadData>, std::allocator<std::shared_ptr<PTL::ThreadData> > >*, long, std::shared_ptr<std::promise<void> >) () from /opt/venv/lib/python3.12/site-packages/torch/lib/librocprofiler-sdk.so
+#5  0x00007fff49ce410b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (*)(PTL::ThreadPool*, std::vector<std::shared_ptr<PTL::ThreadData>, std::allocator<std::shared_ptr<PTL::ThreadData> > >*, long, std::shared_ptr<std::promise<void> >), PTL::ThreadPool*, std::vector<std::shared_ptr<PTL::ThreadData>, std::allocator<std::shared_ptr<PTL::ThreadData> > >*, unsigned long, std::shared_ptr<std::promise<void> > > > >::_M_run() () from /opt/venv/lib/python3.12/site-packages/torch/lib/librocprofiler-sdk.so
+#6  0x00007fff49f2bdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#7  0x00007ffff7d11aa4 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007ffff7d9ec6c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 1 (Thread 0x7ffff7c74080 (LWP 52) "python3"):
+#0  0x00007fff4bab71ec in c10::TensorImpl::requires_grad() const () from /opt/venv/lib/python3.12/site-packages/torch/lib/libc10.so
+#1  0x00007fffe53c513f in torch::autograd::VariableType::(anonymous namespace)::select_int(c10::DispatchKeySet, at::Tensor const&, long, c10::SymInt) () from /opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so
+#2  0x00007fffe53c581b in c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (c10::DispatchKeySet, at::Tensor const&, long, c10::SymInt), &torch::autograd::VariableType::(anonymous namespace)::select_int>, at::Tensor, c10::guts::typelist::typelist<c10::DispatchKeySet, at::Tensor const&, long, c10::SymInt> >, at::Tensor (c10::DispatchKeySet, at::Tensor const&, long, c10::SymInt)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, long, c10::SymInt) () from /opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so
+#3  0x00007fffe2c739dd in at::_ops::select_int::call(at::Tensor const&, long, c10::SymInt) () from /opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so
+#4  0x00007ffff5f4bdcb in at::indexing::impl::applySelect(at::Tensor const&, long, c10::SymInt, long, c10::Device const&, std::optional<c10::ArrayRef<c10::SymInt> > const&) [clone .isra.0] () from /opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so
+#5  0x00007ffff5f53c5f in at::indexing::get_item(at::Tensor const&, c10::ArrayRef<at::indexing::TensorIndex> const&, bool) () from /opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so
+#6  0x00007ffff5f4e895 in torch::autograd::THPVariable_getitem(_object*, _object*) () from /opt/venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so
+#7  0x00000000005d7ef4 in _PyEval_EvalFrameDefault ()
+#8  0x00000000005d55eb in PyEval_EvalCode ()
+#9  0x0000000000608852 in ?? ()
+#10 0x00000000006b50d3 in ?? ()
+#11 0x00000000006b4e3a in _PyRun_SimpleFileObject ()
+#12 0x00000000006b4c6f in _PyRun_AnyFileObject ()
+#13 0x00000000006bccd5 in Py_RunMain ()
+#14 0x00000000006bc7bd in Py_BytesMain ()

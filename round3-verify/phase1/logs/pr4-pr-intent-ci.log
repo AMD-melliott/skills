@@ -1,0 +1,5 @@
+pr-intent: INFRA -- changes MOAT itself, not one port (branch 'cuda-to-rocm/x')
+    .claude/skills/cuda-to-rocm/SKILL.md
+    .claude/skills/cuda-to-rocm/evals/evals.json
+    .claude/skills/cuda-to-rocm/references/assess-existing-support.md
+  title: ok -- 'cuda-to-rocm: build on an authoritative AMD port instead of a second one'

@@ -1,0 +1,19 @@
+moat: MOAT_LOCAL_TOOLS is set, so this checkout's own tooling is deciding, not the trunk's (origin/main)
+published: VACUOUS -- no project in this checkout has both an open PR and a fork clone, so this gate judged nothing here
+
+2 gate(s) failed
+gh-guard: gh guard is not installed at /home/melliott/.local/bin/gh (run utils/install_hooks.py)
+branch-scope: ok
+skills: ok
+harness-adapters: ok
+code: ok
+schema: ok
+readme: README table is stale (run utils/gen_readme.py)
+licenses: ok
+blobs: ok
+conflicts: ok
+states: ok
+jargon: ok
+optout: ok
+surface: ok
+published: ok

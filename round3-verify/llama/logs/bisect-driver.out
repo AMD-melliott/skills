@@ -1,0 +1,3 @@
+Bisecting: 87 revisions left to test after this (roughly 7 steps)
+[6fb428332ecef16ac82c4e8cf961ac287bb3217b] CUDA: NVFP4 dequant, pack 8 blocks per CTA (#32875)
+error: '-q' is not a valid commit

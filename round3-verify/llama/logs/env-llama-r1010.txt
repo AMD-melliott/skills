@@ -1,0 +1,2 @@
+image ROCm: /opt/rocm 
+7.16.26385-0000000

@@ -1,0 +1,2 @@
+moat: MOAT_LOCAL_TOOLS is set, so this checkout's own tooling is deciding, not the trunk's (origin/main)
+skills: ok

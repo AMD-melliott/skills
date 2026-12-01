@@ -1,0 +1,5 @@
+llama rocm/dev-ubuntu-24.04:7.2.1-complete r721 full
+llama rocm/dev-ubuntu-24.04:10.1.0-full r1010 full
+llama rocm/dev-ubuntu-24.04:10.2.0-full r1020 full
+llama-prefix rocm/dev-ubuntu-24.04:7.2.1-complete r721 softmax
+llama-prefix rocm/dev-ubuntu-24.04:10.2.0-full r1020 softmax

@@ -1,0 +1,20 @@
+=== libhipcxx CAS, bundled hipccl 10.1.0
+hipccl: /opt/rocm/include/hipccl
+cuda::atomic_ref strong (libhipcxx) sizeof=1: 393216000 spurious failures of 524288000 CAS
+__hip_atomic_cas_strong            sizeof=1: 0 spurious failures of 524288000 CAS
+__hip_atomic_cas_weak              sizeof=1: 393216000 spurious failures of 524288000 CAS
+cuda::atomic_ref strong (libhipcxx) sizeof=2: 262144000 spurious failures of 524288000 CAS
+__hip_atomic_cas_strong            sizeof=2: 0 spurious failures of 524288000 CAS
+__hip_atomic_cas_weak              sizeof=2: 262144000 spurious failures of 524288000 CAS
+cuda::atomic_ref strong (libhipcxx) sizeof=4: 0 spurious failures of 524288000 CAS
+__hip_atomic_cas_strong            sizeof=4: 0 spurious failures of 524288000 CAS
+=== libhipcxx CAS, bundled hipccl 10.2.0
+hipccl: /opt/rocm/include/hipccl
+cuda::atomic_ref strong (libhipcxx) sizeof=1: 393216000 spurious failures of 524288000 CAS
+__hip_atomic_cas_strong            sizeof=1: 0 spurious failures of 524288000 CAS
+__hip_atomic_cas_weak              sizeof=1: 393216000 spurious failures of 524288000 CAS
+cuda::atomic_ref strong (libhipcxx) sizeof=2: 262144000 spurious failures of 524288000 CAS
+__hip_atomic_cas_strong            sizeof=2: 0 spurious failures of 524288000 CAS
+__hip_atomic_cas_weak              sizeof=2: 262144000 spurious failures of 524288000 CAS
+cuda::atomic_ref strong (libhipcxx) sizeof=4: 0 spurious failures of 524288000 CAS
+__hip_atomic_cas_strong            sizeof=4: 0 spurious failures of 524288000 CAS

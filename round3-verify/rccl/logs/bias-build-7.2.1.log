@@ -1,0 +1,125 @@
+make -C src build BUILDDIR=/work/p3/bt-7.2.1/build
+make[1]: Entering directory '/work/p3/bt-7.2.1/src'
+make[1]: git: No such file or directory
+/bin/sh: 1: git: not found
+make[1]: git: No such file or directory
+Hipifying  ../verifiable/verifiable.h          > /work/p3/bt-7.2.1/build/hipify/verifiable.h
+Hipifying  ../verifiable/../src/rccl_float8.h  > /work/p3/bt-7.2.1/build/hipify/rccl_float8.h
+make[2]: Entering directory '/work/p3/bt-7.2.1/os'
+Compiling  timer.cc                            > /work/p3/bt-7.2.1/build/timer.o
+Hipifying  ../verifiable/verifiable.cu         > /work/p3/bt-7.2.1/build/hipify/verifiable.cu.cpp
+Hipifying  all_reduce.cu                       > /work/p3/bt-7.2.1/build/hipify/all_reduce.cu.cpp
+Hipifying  common.h                            > /work/p3/bt-7.2.1/build/hipify/common.h
+Hipifying  util.h                              > /work/p3/bt-7.2.1/build/hipify/util.h
+Hipifying  collector.h                         > /work/p3/bt-7.2.1/build/hipify/collector.h
+Hipifying  rccl_vector_types.h                 > /work/p3/bt-7.2.1/build/hipify/rccl_vector_types.h
+Hipifying  multimem_ops.h                      > /work/p3/bt-7.2.1/build/hipify/multimem_ops.h
+Hipifying  alltoall_hier_policy.h              > /work/p3/bt-7.2.1/build/hipify/alltoall_hier_policy.h
+Hipifying  gin_sdma_allgather_policy.h         > /work/p3/bt-7.2.1/build/hipify/gin_sdma_allgather_policy.h
+Hipifying  gin_sdma_allgather_reqs.h           > /work/p3/bt-7.2.1/build/hipify/gin_sdma_allgather_reqs.h
+Hipifying  gin_sdma_broadcast_policy.h         > /work/p3/bt-7.2.1/build/hipify/gin_sdma_broadcast_policy.h
+Hipifying  gin_sdma_devtime.h                  > /work/p3/bt-7.2.1/build/hipify/gin_sdma_devtime.h
+Hipifying  gin_sdma_devtime_host.h             > /work/p3/bt-7.2.1/build/hipify/gin_sdma_devtime_host.h
+Hipifying  gin_resource_sharing.h              > /work/p3/bt-7.2.1/build/hipify/gin_resource_sharing.h
+Hipifying  nccl1_compat.h                      > /work/p3/bt-7.2.1/build/hipify/nccl1_compat.h
+Hipifying  rccl_compat.h                       > /work/p3/bt-7.2.1/build/hipify/rccl_compat.h
+Hipifying  common.cu                           > /work/p3/bt-7.2.1/build/hipify/common.cu.cpp
+Hipifying  util.cu                             > /work/p3/bt-7.2.1/build/hipify/util.cu.cpp
+Hipifying  collector.cu                        > /work/p3/bt-7.2.1/build/hipify/collector.cu.cpp
+Hipifying  all_gather.cu                       > /work/p3/bt-7.2.1/build/hipify/all_gather.cu.cpp
+Hipifying  broadcast.cu                        > /work/p3/bt-7.2.1/build/hipify/broadcast.cu.cpp
+Hipifying  reduce_scatter.cu                   > /work/p3/bt-7.2.1/build/hipify/reduce_scatter.cu.cpp
+Hipifying  reduce.cu                           > /work/p3/bt-7.2.1/build/hipify/reduce.cu.cpp
+Hipifying  alltoall.cu                         > /work/p3/bt-7.2.1/build/hipify/alltoall.cu.cpp
+Hipifying  scatter.cu                          > /work/p3/bt-7.2.1/build/hipify/scatter.cu.cpp
+Hipifying  gather.cu                           > /work/p3/bt-7.2.1/build/hipify/gather.cu.cpp
+Hipifying  sendrecv.cu                         > /work/p3/bt-7.2.1/build/hipify/sendrecv.cu.cpp
+Hipifying  alltoallv.cu                        > /work/p3/bt-7.2.1/build/hipify/alltoallv.cu.cpp
+Compiling  linux.cc                            > /work/p3/bt-7.2.1/build/os/linux.o
+Hipifying  hypercube.cu                        > /work/p3/bt-7.2.1/build/hipify/hypercube.cu.cpp
+Hipifying  all_reduce_bias.cu                  > /work/p3/bt-7.2.1/build/hipify/all_reduce_bias.cu.cpp
+Creating archive /work/p3/bt-7.2.1/build/os/linux.o  > /work/p3/bt-7.2.1/build/os/libnccl_test_os.a
+make[2]: Leaving directory '/work/p3/bt-7.2.1/os'
+Compiling  /work/p3/bt-7.2.1/build/hipify/reduce_scatter.cu.cpp > /work/p3/bt-7.2.1/build/reduce_scatter.o
+Compiling  /work/p3/bt-7.2.1/build/hipify/reduce.cu.cpp > /work/p3/bt-7.2.1/build/reduce.o
+Compiling  /work/p3/bt-7.2.1/build/hipify/scatter.cu.cpp > /work/p3/bt-7.2.1/build/scatter.o
+Compiling  /work/p3/bt-7.2.1/build/hipify/gather.cu.cpp > /work/p3/bt-7.2.1/build/gather.o
+Compiling  /work/p3/bt-7.2.1/build/hipify/sendrecv.cu.cpp > /work/p3/bt-7.2.1/build/sendrecv.o
+/opt/rocm/llvm/bin/amdclang++ -std=c++17 -I/opt/rocm/ -I/opt/rocm/include -I/opt/rocm/include -x hip -D__HIP_PLATFORM_AMD__ -D__HIPCC__  --offload-arch=gfx942 -O3 -I../os -DNCCL_OS_LINUX -DNCCL_GIN_PROXY_ENABLE=1 -I. -c -o /work/p3/bt-7.2.1/build/reduce_scatter.o /work/p3/bt-7.2.1/build/hipify/reduce_scatter.cu.cpp
+/opt/rocm/llvm/bin/amdclang++ -std=c++17 -I/opt/rocm/ -I/opt/rocm/include -I/opt/rocm/include -x hip -D__HIP_PLATFORM_AMD__ -D__HIPCC__  --offload-arch=gfx942 -O3 -I../os -DNCCL_OS_LINUX -DNCCL_GIN_PROXY_ENABLE=1 -I. -c -o /work/p3/bt-7.2.1/build/reduce.o /work/p3/bt-7.2.1/build/hipify/reduce.cu.cpp
+/opt/rocm/llvm/bin/amdclang++ -std=c++17 -I/opt/rocm/ -I/opt/rocm/include -I/opt/rocm/include -x hip -D__HIP_PLATFORM_AMD__ -D__HIPCC__  --offload-arch=gfx942 -O3 -I../os -DNCCL_OS_LINUX -DNCCL_GIN_PROXY_ENABLE=1 -I. -c -o /work/p3/bt-7.2.1/build/scatter.o /work/p3/bt-7.2.1/build/hipify/scatter.cu.cpp
+/opt/rocm/llvm/bin/amdclang++ -std=c++17 -I/opt/rocm/ -I/opt/rocm/include -I/opt/rocm/include -x hip -D__HIP_PLATFORM_AMD__ -D__HIPCC__  --offload-arch=gfx942 -O3 -I../os -DNCCL_OS_LINUX -DNCCL_GIN_PROXY_ENABLE=1 -I. -c -o /work/p3/bt-7.2.1/build/gather.o /work/p3/bt-7.2.1/build/hipify/gather.cu.cpp
+/opt/rocm/llvm/bin/amdclang++ -std=c++17 -I/opt/rocm/ -I/opt/rocm/include -I/opt/rocm/include -x hip -D__HIP_PLATFORM_AMD__ -D__HIPCC__  --offload-arch=gfx942 -O3 -I../os -DNCCL_OS_LINUX -DNCCL_GIN_PROXY_ENABLE=1 -I. -c -o /work/p3/bt-7.2.1/build/sendrecv.o /work/p3/bt-7.2.1/build/hipify/sendrecv.cu.cpp
+Compiling  /work/p3/bt-7.2.1/build/hipify/all_reduce.cu.cpp > /work/p3/bt-7.2.1/build/all_reduce.o
+Compiling  /work/p3/bt-7.2.1/build/hipify/all_gather.cu.cpp > /work/p3/bt-7.2.1/build/all_gather.o
+Compiling  /work/p3/bt-7.2.1/build/hipify/util.cu.cpp > /work/p3/bt-7.2.1/build/util.o
+/opt/rocm/llvm/bin/amdclang++ -std=c++17 -I/opt/rocm/ -I/opt/rocm/include -I/opt/rocm/include -x hip -D__HIP_PLATFORM_AMD__ -D__HIPCC__  --offload-arch=gfx942 -O3 -I../os -DNCCL_OS_LINUX -DNCCL_GIN_PROXY_ENABLE=1 -I. -c -o /work/p3/bt-7.2.1/build/all_reduce.o /work/p3/bt-7.2.1/build/hipify/all_reduce.cu.cpp
+/opt/rocm/llvm/bin/amdclang++ -std=c++17 -I/opt/rocm/ -I/opt/rocm/include -I/opt/rocm/include -x hip -D__HIP_PLATFORM_AMD__ -D__HIPCC__  --offload-arch=gfx942 -O3 -I../os -DNCCL_OS_LINUX -DNCCL_GIN_PROXY_ENABLE=1 -I. -c -o /work/p3/bt-7.2.1/build/all_gather.o /work/p3/bt-7.2.1/build/hipify/all_gather.cu.cpp
+/opt/rocm/llvm/bin/amdclang++ -std=c++17 -I/opt/rocm/ -I/opt/rocm/include -I/opt/rocm/include -x hip -D__HIP_PLATFORM_AMD__ -D__HIPCC__  --offload-arch=gfx942 -O3 -I../os -DNCCL_OS_LINUX -DNCCL_GIN_PROXY_ENABLE=1 -I. -c -o /work/p3/bt-7.2.1/build/util.o /work/p3/bt-7.2.1/build/hipify/util.cu.cpp
+Compiling  /work/p3/bt-7.2.1/build/hipify/collector.cu.cpp > /work/p3/bt-7.2.1/build/collector.o
+/opt/rocm/llvm/bin/amdclang++ -std=c++17 -I/opt/rocm/ -I/opt/rocm/include -I/opt/rocm/include -x hip -D__HIP_PLATFORM_AMD__ -D__HIPCC__  --offload-arch=gfx942 -O3 -I../os -DNCCL_OS_LINUX -DNCCL_GIN_PROXY_ENABLE=1 -I. -c -o /work/p3/bt-7.2.1/build/collector.o /work/p3/bt-7.2.1/build/hipify/collector.cu.cpp
+Compiling  /work/p3/bt-7.2.1/build/hipify/hypercube.cu.cpp > /work/p3/bt-7.2.1/build/hypercube.o
+Compiling  /work/p3/bt-7.2.1/build/hipify/alltoallv.cu.cpp > /work/p3/bt-7.2.1/build/alltoallv.o
+Compiling  /work/p3/bt-7.2.1/build/hipify/all_reduce_bias.cu.cpp > /work/p3/bt-7.2.1/build/all_reduce_bias.o
+/opt/rocm/llvm/bin/amdclang++ -std=c++17 -I/opt/rocm/ -I/opt/rocm/include -I/opt/rocm/include -x hip -D__HIP_PLATFORM_AMD__ -D__HIPCC__  --offload-arch=gfx942 -O3 -I../os -DNCCL_OS_LINUX -DNCCL_GIN_PROXY_ENABLE=1 -I. -c -o /work/p3/bt-7.2.1/build/hypercube.o /work/p3/bt-7.2.1/build/hipify/hypercube.cu.cpp
+/opt/rocm/llvm/bin/amdclang++ -std=c++17 -I/opt/rocm/ -I/opt/rocm/include -I/opt/rocm/include -x hip -D__HIP_PLATFORM_AMD__ -D__HIPCC__  --offload-arch=gfx942 -O3 -I../os -DNCCL_OS_LINUX -DNCCL_GIN_PROXY_ENABLE=1 -I. -c -o /work/p3/bt-7.2.1/build/alltoallv.o /work/p3/bt-7.2.1/build/hipify/alltoallv.cu.cpp
+/opt/rocm/llvm/bin/amdclang++ -std=c++17 -I/opt/rocm/ -I/opt/rocm/include -I/opt/rocm/include -x hip -D__HIP_PLATFORM_AMD__ -D__HIPCC__  --offload-arch=gfx942 -O3 -I../os -DNCCL_OS_LINUX -DNCCL_GIN_PROXY_ENABLE=1 -I. -c -o /work/p3/bt-7.2.1/build/all_reduce_bias.o /work/p3/bt-7.2.1/build/hipify/all_reduce_bias.cu.cpp
+Compiling /work/p3/bt-7.2.1/build/verifiable/verifiable.o
+ /opt/rocm/llvm/bin/amdclang++ -fPIC -o /work/p3/bt-7.2.1/build/verifiable/verifiable.o -std=c++17 -I/opt/rocm/ -I/opt/rocm/include -I/opt/rocm/include -x hip -D__HIP_PLATFORM_AMD__ -D__HIPCC__  --offload-arch=gfx942 -O3 -I../os -DNCCL_OS_LINUX -DNCCL_GIN_PROXY_ENABLE=1 -c /work/p3/bt-7.2.1/build/hipify/verifiable.cu.cpp
+Compiling  /work/p3/bt-7.2.1/build/hipify/alltoall.cu.cpp > /work/p3/bt-7.2.1/build/alltoall.o
+/opt/rocm/llvm/bin/amdclang++ -std=c++17 -I/opt/rocm/ -I/opt/rocm/include -I/opt/rocm/include -x hip -D__HIP_PLATFORM_AMD__ -D__HIPCC__  --offload-arch=gfx942 -O3 -I../os -DNCCL_OS_LINUX -DNCCL_GIN_PROXY_ENABLE=1 -I. -c -o /work/p3/bt-7.2.1/build/alltoall.o /work/p3/bt-7.2.1/build/hipify/alltoall.cu.cpp
+Compiling  /work/p3/bt-7.2.1/build/hipify/broadcast.cu.cpp > /work/p3/bt-7.2.1/build/broadcast.o
+/opt/rocm/llvm/bin/amdclang++ -std=c++17 -I/opt/rocm/ -I/opt/rocm/include -I/opt/rocm/include -x hip -D__HIP_PLATFORM_AMD__ -D__HIPCC__  --offload-arch=gfx942 -O3 -I../os -DNCCL_OS_LINUX -DNCCL_GIN_PROXY_ENABLE=1 -I. -c -o /work/p3/bt-7.2.1/build/broadcast.o /work/p3/bt-7.2.1/build/hipify/broadcast.cu.cpp
+Compiling  /work/p3/bt-7.2.1/build/hipify/common.cu.cpp > /work/p3/bt-7.2.1/build/common.o
+/opt/rocm/llvm/bin/amdclang++ -std=c++17 -I/opt/rocm/ -I/opt/rocm/include -I/opt/rocm/include -x hip -D__HIP_PLATFORM_AMD__ -D__HIPCC__  --offload-arch=gfx942 -O3 -I../os -DNCCL_OS_LINUX -DNCCL_GIN_PROXY_ENABLE=1 -I. -c -o /work/p3/bt-7.2.1/build/common.o /work/p3/bt-7.2.1/build/hipify/common.cu.cpp
+/work/p3/bt-7.2.1/build/hipify/common.cu.cpp:737:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  737 |   hipHostFree(wrongPerGpu);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/p3/bt-7.2.1/build/hipify/common.cu.cpp:1602:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 1602 |   hipMemGetInfo(&freeGpuMem, &totalGpuMem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2738:9: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2738 |         hipDeviceReset();
+      |         ^~~~~~~~~~~~~~~~
+/work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2951:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2951 |     hipDeviceReset();
+      |     ^~~~~~~~~~~~~~~~
+4 warnings generated when compiling for gfx942.
+/work/p3/bt-7.2.1/build/hipify/common.cu.cpp:737:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  737 |   hipHostFree(wrongPerGpu);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/p3/bt-7.2.1/build/hipify/common.cu.cpp:1602:3: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 1602 |   hipMemGetInfo(&freeGpuMem, &totalGpuMem);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2738:9: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2738 |         hipDeviceReset();
+      |         ^~~~~~~~~~~~~~~~
+/work/p3/bt-7.2.1/build/hipify/common.cu.cpp:2951:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 2951 |     hipDeviceReset();
+      |     ^~~~~~~~~~~~~~~~
+4 warnings generated when compiling for host.
+Linking  /work/p3/bt-7.2.1/build/all_reduce.o > /work/p3/bt-7.2.1/build/all_reduce_perf
+Linking  /work/p3/bt-7.2.1/build/all_gather.o > /work/p3/bt-7.2.1/build/all_gather_perf
+Linking  /work/p3/bt-7.2.1/build/broadcast.o > /work/p3/bt-7.2.1/build/broadcast_perf
+Linking  /work/p3/bt-7.2.1/build/reduce_scatter.o > /work/p3/bt-7.2.1/build/reduce_scatter_perf
+Linking  /work/p3/bt-7.2.1/build/reduce.o    > /work/p3/bt-7.2.1/build/reduce_perf
+/opt/rocm/llvm/bin/amdclang++ -o /work/p3/bt-7.2.1/build/all_reduce_perf /work/p3/bt-7.2.1/build/all_reduce.o /work/p3/bt-7.2.1/build/common.o /work/p3/bt-7.2.1/build/util.o /work/p3/bt-7.2.1/build/collector.o /work/p3/bt-7.2.1/build/timer.o /work/p3/bt-7.2.1/build/verifiable/verifiable.o /work/p3/bt-7.2.1/build/src/git_version.cpp /work/p3/bt-7.2.1/build/os/libnccl_test_os.a -Wl,-rpath,/opt/rocm -L/opt/rocm -L/opt/rocm/lib -L/opt/rocm/lib -lhsa-runtime64 -lamdhip64 -lstdc++ -lrt -pthread -lrccl -ldl -L/work/p3/bt-7.2.1/build/os -lnccl_test_os
+/opt/rocm/llvm/bin/amdclang++ -o /work/p3/bt-7.2.1/build/all_gather_perf /work/p3/bt-7.2.1/build/all_gather.o /work/p3/bt-7.2.1/build/common.o /work/p3/bt-7.2.1/build/util.o /work/p3/bt-7.2.1/build/collector.o /work/p3/bt-7.2.1/build/timer.o /work/p3/bt-7.2.1/build/verifiable/verifiable.o /work/p3/bt-7.2.1/build/src/git_version.cpp /work/p3/bt-7.2.1/build/os/libnccl_test_os.a -Wl,-rpath,/opt/rocm -L/opt/rocm -L/opt/rocm/lib -L/opt/rocm/lib -lhsa-runtime64 -lamdhip64 -lstdc++ -lrt -pthread -lrccl -ldl -L/work/p3/bt-7.2.1/build/os -lnccl_test_os
+Linking  /work/p3/bt-7.2.1/build/alltoall.o  > /work/p3/bt-7.2.1/build/alltoall_perf
+/opt/rocm/llvm/bin/amdclang++ -o /work/p3/bt-7.2.1/build/broadcast_perf /work/p3/bt-7.2.1/build/broadcast.o /work/p3/bt-7.2.1/build/common.o /work/p3/bt-7.2.1/build/util.o /work/p3/bt-7.2.1/build/collector.o /work/p3/bt-7.2.1/build/timer.o /work/p3/bt-7.2.1/build/verifiable/verifiable.o /work/p3/bt-7.2.1/build/src/git_version.cpp /work/p3/bt-7.2.1/build/os/libnccl_test_os.a -Wl,-rpath,/opt/rocm -L/opt/rocm -L/opt/rocm/lib -L/opt/rocm/lib -lhsa-runtime64 -lamdhip64 -lstdc++ -lrt -pthread -lrccl -ldl -L/work/p3/bt-7.2.1/build/os -lnccl_test_os
+/opt/rocm/llvm/bin/amdclang++ -o /work/p3/bt-7.2.1/build/reduce_scatter_perf /work/p3/bt-7.2.1/build/reduce_scatter.o /work/p3/bt-7.2.1/build/common.o /work/p3/bt-7.2.1/build/util.o /work/p3/bt-7.2.1/build/collector.o /work/p3/bt-7.2.1/build/timer.o /work/p3/bt-7.2.1/build/verifiable/verifiable.o /work/p3/bt-7.2.1/build/src/git_version.cpp /work/p3/bt-7.2.1/build/os/libnccl_test_os.a -Wl,-rpath,/opt/rocm -L/opt/rocm -L/opt/rocm/lib -L/opt/rocm/lib -lhsa-runtime64 -lamdhip64 -lstdc++ -lrt -pthread -lrccl -ldl -L/work/p3/bt-7.2.1/build/os -lnccl_test_os
+/opt/rocm/llvm/bin/amdclang++ -o /work/p3/bt-7.2.1/build/reduce_perf /work/p3/bt-7.2.1/build/reduce.o /work/p3/bt-7.2.1/build/common.o /work/p3/bt-7.2.1/build/util.o /work/p3/bt-7.2.1/build/collector.o /work/p3/bt-7.2.1/build/timer.o /work/p3/bt-7.2.1/build/verifiable/verifiable.o /work/p3/bt-7.2.1/build/src/git_version.cpp /work/p3/bt-7.2.1/build/os/libnccl_test_os.a -Wl,-rpath,/opt/rocm -L/opt/rocm -L/opt/rocm/lib -L/opt/rocm/lib -lhsa-runtime64 -lamdhip64 -lstdc++ -lrt -pthread -lrccl -ldl -L/work/p3/bt-7.2.1/build/os -lnccl_test_os
+/opt/rocm/llvm/bin/amdclang++ -o /work/p3/bt-7.2.1/build/alltoall_perf /work/p3/bt-7.2.1/build/alltoall.o /work/p3/bt-7.2.1/build/common.o /work/p3/bt-7.2.1/build/util.o /work/p3/bt-7.2.1/build/collector.o /work/p3/bt-7.2.1/build/timer.o /work/p3/bt-7.2.1/build/verifiable/verifiable.o /work/p3/bt-7.2.1/build/src/git_version.cpp /work/p3/bt-7.2.1/build/os/libnccl_test_os.a -Wl,-rpath,/opt/rocm -L/opt/rocm -L/opt/rocm/lib -L/opt/rocm/lib -lhsa-runtime64 -lamdhip64 -lstdc++ -lrt -pthread -lrccl -ldl -L/work/p3/bt-7.2.1/build/os -lnccl_test_os
+Linking  /work/p3/bt-7.2.1/build/scatter.o   > /work/p3/bt-7.2.1/build/scatter_perf
+Linking  /work/p3/bt-7.2.1/build/gather.o    > /work/p3/bt-7.2.1/build/gather_perf
+Linking  /work/p3/bt-7.2.1/build/sendrecv.o  > /work/p3/bt-7.2.1/build/sendrecv_perf
+Linking  /work/p3/bt-7.2.1/build/alltoallv.o > /work/p3/bt-7.2.1/build/alltoallv_perf
+Linking  /work/p3/bt-7.2.1/build/hypercube.o > /work/p3/bt-7.2.1/build/hypercube_perf
+/opt/rocm/llvm/bin/amdclang++ -o /work/p3/bt-7.2.1/build/gather_perf /work/p3/bt-7.2.1/build/gather.o /work/p3/bt-7.2.1/build/common.o /work/p3/bt-7.2.1/build/util.o /work/p3/bt-7.2.1/build/collector.o /work/p3/bt-7.2.1/build/timer.o /work/p3/bt-7.2.1/build/verifiable/verifiable.o /work/p3/bt-7.2.1/build/src/git_version.cpp /work/p3/bt-7.2.1/build/os/libnccl_test_os.a -Wl,-rpath,/opt/rocm -L/opt/rocm -L/opt/rocm/lib -L/opt/rocm/lib -lhsa-runtime64 -lamdhip64 -lstdc++ -lrt -pthread -lrccl -ldl -L/work/p3/bt-7.2.1/build/os -lnccl_test_os
+/opt/rocm/llvm/bin/amdclang++ -o /work/p3/bt-7.2.1/build/sendrecv_perf /work/p3/bt-7.2.1/build/sendrecv.o /work/p3/bt-7.2.1/build/common.o /work/p3/bt-7.2.1/build/util.o /work/p3/bt-7.2.1/build/collector.o /work/p3/bt-7.2.1/build/timer.o /work/p3/bt-7.2.1/build/verifiable/verifiable.o /work/p3/bt-7.2.1/build/src/git_version.cpp /work/p3/bt-7.2.1/build/os/libnccl_test_os.a -Wl,-rpath,/opt/rocm -L/opt/rocm -L/opt/rocm/lib -L/opt/rocm/lib -lhsa-runtime64 -lamdhip64 -lstdc++ -lrt -pthread -lrccl -ldl -L/work/p3/bt-7.2.1/build/os -lnccl_test_os
+/opt/rocm/llvm/bin/amdclang++ -o /work/p3/bt-7.2.1/build/scatter_perf /work/p3/bt-7.2.1/build/scatter.o /work/p3/bt-7.2.1/build/common.o /work/p3/bt-7.2.1/build/util.o /work/p3/bt-7.2.1/build/collector.o /work/p3/bt-7.2.1/build/timer.o /work/p3/bt-7.2.1/build/verifiable/verifiable.o /work/p3/bt-7.2.1/build/src/git_version.cpp /work/p3/bt-7.2.1/build/os/libnccl_test_os.a -Wl,-rpath,/opt/rocm -L/opt/rocm -L/opt/rocm/lib -L/opt/rocm/lib -lhsa-runtime64 -lamdhip64 -lstdc++ -lrt -pthread -lrccl -ldl -L/work/p3/bt-7.2.1/build/os -lnccl_test_os
+/opt/rocm/llvm/bin/amdclang++ -o /work/p3/bt-7.2.1/build/alltoallv_perf /work/p3/bt-7.2.1/build/alltoallv.o /work/p3/bt-7.2.1/build/common.o /work/p3/bt-7.2.1/build/util.o /work/p3/bt-7.2.1/build/collector.o /work/p3/bt-7.2.1/build/timer.o /work/p3/bt-7.2.1/build/verifiable/verifiable.o /work/p3/bt-7.2.1/build/src/git_version.cpp /work/p3/bt-7.2.1/build/os/libnccl_test_os.a -Wl,-rpath,/opt/rocm -L/opt/rocm -L/opt/rocm/lib -L/opt/rocm/lib -lhsa-runtime64 -lamdhip64 -lstdc++ -lrt -pthread -lrccl -ldl -L/work/p3/bt-7.2.1/build/os -lnccl_test_os
+Linking  /work/p3/bt-7.2.1/build/all_reduce_bias.o > /work/p3/bt-7.2.1/build/all_reduce_bias_perf
+/opt/rocm/llvm/bin/amdclang++ -o /work/p3/bt-7.2.1/build/hypercube_perf /work/p3/bt-7.2.1/build/hypercube.o /work/p3/bt-7.2.1/build/common.o /work/p3/bt-7.2.1/build/util.o /work/p3/bt-7.2.1/build/collector.o /work/p3/bt-7.2.1/build/timer.o /work/p3/bt-7.2.1/build/verifiable/verifiable.o /work/p3/bt-7.2.1/build/src/git_version.cpp /work/p3/bt-7.2.1/build/os/libnccl_test_os.a -Wl,-rpath,/opt/rocm -L/opt/rocm -L/opt/rocm/lib -L/opt/rocm/lib -lhsa-runtime64 -lamdhip64 -lstdc++ -lrt -pthread -lrccl -ldl -L/work/p3/bt-7.2.1/build/os -lnccl_test_os
+/opt/rocm/llvm/bin/amdclang++ -o /work/p3/bt-7.2.1/build/all_reduce_bias_perf /work/p3/bt-7.2.1/build/all_reduce_bias.o /work/p3/bt-7.2.1/build/common.o /work/p3/bt-7.2.1/build/util.o /work/p3/bt-7.2.1/build/collector.o /work/p3/bt-7.2.1/build/timer.o /work/p3/bt-7.2.1/build/verifiable/verifiable.o /work/p3/bt-7.2.1/build/src/git_version.cpp /work/p3/bt-7.2.1/build/os/libnccl_test_os.a -Wl,-rpath,/opt/rocm -L/opt/rocm -L/opt/rocm/lib -L/opt/rocm/lib -lhsa-runtime64 -lamdhip64 -lstdc++ -lrt -pthread -lrccl -ldl -L/work/p3/bt-7.2.1/build/os -lnccl_test_os
+make[1]: Leaving directory '/work/p3/bt-7.2.1/src'

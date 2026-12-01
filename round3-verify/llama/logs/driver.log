@@ -1,0 +1,28 @@
+llama/r721 build rc=0
+llama/r721 SOFT_MAX: 242 OK, 0 FAIL
+llama/r721 FULL: 21953 OK, 367 FAIL; nvfp4: 377 OK, 0 FAIL;   21953/22318 tests passed
+llama/r1010 build rc=0
+llama/r1010 SOFT_MAX: 242 OK, 0 FAIL
+llama/r1010 FULL: 21953 OK, 367 FAIL; nvfp4: 377 OK, 0 FAIL;   21953/22318 tests passed
+llama/r1020 build rc=0
+llama/r1020 SOFT_MAX: 242 OK, 0 FAIL
+llama/r1020 FULL: 21936 OK, 384 FAIL; nvfp4: 377 OK, 0 FAIL;   21936/22318 tests passed
+llama-prefix/r721 build rc=0
+llama-prefix/r721 SOFT_MAX: 212 OK, 5 FAIL
+llama-prefix/r1020 build rc=0
+llama-prefix/r1020 SOFT_MAX: 212 OK, 5 FAIL
+llama/r721 SOFT_MAX: 242 OK, 0 FAIL
+llama/r721 FA round 1: 4117 OK, 367 FAIL
+llama/r721 FA round 2: 4117 OK, 367 FAIL
+llama-base/r721 build rc=0
+llama-base/r721 SOFT_MAX: 211 OK, 5 FAIL
+llama-base/r721 FA round 1: 4371 OK, 0 FAIL
+llama-base/r721 FA round 2: 4371 OK, 0 FAIL
+llama-k0/r721 build rc=0
+llama-k0/r721 SOFT_MAX: 242 OK, 0 FAIL
+llama-k0/r721 FA round 1: 4116 OK, 367 FAIL
+llama-k0/r721 FA round 2: 4116 OK, 367 FAIL
+llama-k1/r721 build rc=0
+llama-k1/r721 SOFT_MAX: 242 OK, 0 FAIL
+llama-k1/r721 FA round 1: 4116 OK, 367 FAIL
+llama-k1/r721 FA round 2: 4116 OK, 367 FAIL

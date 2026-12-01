@@ -1,0 +1,7 @@
+== main a4575981
+check.py --fast exit 1
+   2 gate(s) failed
+check.py skills exit 0
+skillscope ci-form exit 0
+skillscope tp-form exit 0
+SKILL.md lines: 150

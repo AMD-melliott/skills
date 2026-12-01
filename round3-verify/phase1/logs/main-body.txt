@@ -1,0 +1,2 @@
+README: regenerate the project table
+

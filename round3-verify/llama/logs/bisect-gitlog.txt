@@ -1,0 +1,18 @@
+# bad: [713fee7fb05ceb2d5850dece2233019254da2055] llama : budget graph nodes for KV cache rotation (#33382)
+# good: [4577932fab595eaa8b27ad71734d5de1f3c07d8c] ggml-openvino: expand model support, optimize NPU,GPU and memory usage (#32172)
+git bisect start '713fee7fb' '4577932fa' '--' 'ggml' 'tests/test-backend-ops.cpp'
+# good: [6fb428332ecef16ac82c4e8cf961ac287bb3217b] CUDA: NVFP4 dequant, pack 8 blocks per CTA (#32875)
+git bisect good 6fb428332ecef16ac82c4e8cf961ac287bb3217b
+# good: [9fa7a33cbbba2400eeb773a475038bc49e4dbe16] opencl: add multi token f32 GEMV for spec verify (#33098)
+git bisect good 9fa7a33cbbba2400eeb773a475038bc49e4dbe16
+# good: [8d19519d4a956485a4bc8b513d724b735ca7546e] HIP: few-row MMQ with WMMA for RDNA3.5 (#32224)
+git bisect good 8d19519d4a956485a4bc8b513d724b735ca7546e
+# bad: [9fde456d34a7b617cd6b3b5a5a25a8674a0fc2a0] metal : one thread per row for soft_max and sum_rows on short rows (#33189)
+git bisect bad 9fde456d34a7b617cd6b3b5a5a25a8674a0fc2a0
+# bad: [84250b88eeceb457539fa0b2ce7a420e2100d098] hip: fix CU_CHECK macro shadowing causing infinite loop with VMM (#33227)
+git bisect bad 84250b88eeceb457539fa0b2ce7a420e2100d098
+# bad: [115deee8ecfbbacb1ab8a6137b62aac1f2f0724d] metal : keep ADD chain fusion independent of batch size (#33217)
+git bisect bad 115deee8ecfbbacb1ab8a6137b62aac1f2f0724d
+# bad: [ec3dac26499ca2d5958d4560b4d76386d361b169] HIP: implement a ddp path for sum reduction operator (#32215)
+git bisect bad ec3dac26499ca2d5958d4560b4d76386d361b169
+# first bad commit: [ec3dac26499ca2d5958d4560b4d76386d361b169] HIP: implement a ddp path for sum reduction operator (#32215)
