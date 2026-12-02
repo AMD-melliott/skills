@@ -1,0 +1,124 @@
+From 87be608bd45234817b1959c1828757593d3f24eb Mon Sep 17 00:00:00 2001
+From: Matt Elliott <matt.elliott@amd.com>
+Date: Mon, 23 Nov 2026 13:27:28 -0800
+Subject: [PATCH] cuda-to-rocm: validate a fresh copy of the port, not the
+ working tree
+
+A working tree is not what a user gets. Five ports passed where they were built and failed from a fresh copy, in three ways, none of them visible from the working tree:
+
+- A cuCollections port's libhipcxx patches were `*.diff` files that upstream's `.gitignore` hides, so a clean copy fails at configure.
+- Three hipCollections contributions documented commands without `-DBUILD_BENCHMARKS=OFF`, which only their wrapper scripts set.
+- An llm.c port's default build requires MPI whenever `rccl.h` is present, so its documented test aborts on a stock ROCm image.
+
+Each reproduces from a fresh copy on ROCm 7.14.1 and 10.2.0 ([evidence](https://github.com/AMD-melliott/skills/blob/4bcb5f870e37fe53d992acfe445d82bf919de6aa/evidence-current-rocm/README.md#existing-amd-port-and-fresh-copy-validation)).
+
+Adds to the validation bar (validation.md, and one sentence in SKILL.md): rebuild a fresh copy of exactly what a commit captures, in a fresh container from the stock image, with only the documented commands. Adds an ignore-rules entry to build-cmake-link.md. The eval is a [regression guard](https://github.com/AMD-melliott/skills/blob/4bcb5f870e37fe53d992acfe445d82bf919de6aa/round2/EVALS-pr45.md), 3/3 on main and here. This states facts and a check, and claims no change in agent behavior.
+
+## Test Plan
+
+```
+python3 utils/check.py skills
+python3 utils/check.py --fast
+uv tool install "git+https://github.com/amd/skillscope@v0.1.3"
+skillscope structural --skills-dir .claude/skills/cuda-to-rocm --skill-files skill-card.md --skill-sections Description,Owner,License
+```
+
+All run on this branch and on main `a4575981`. `skills` and skillscope structural pass. The new build-cmake-link.md entry is in the regenerated `references/index.md`. `--fast` passes except `gh-guard` and `readme`, which fail the same way on main in that environment.
+
+Authored with Claude Code.
+---
+ .claude/skills/cuda-to-rocm/SKILL.md              |  3 ++-
+ .claude/skills/cuda-to-rocm/evals/evals.json      | 15 +++++++++++++++
+ .../cuda-to-rocm/references/build-cmake-link.md   | 10 ++++++++++
+ .claude/skills/cuda-to-rocm/references/index.md   |  1 +
+ .../skills/cuda-to-rocm/references/validation.md  |  1 +
+ 5 files changed, 29 insertions(+), 1 deletion(-)
+
+diff --git a/.claude/skills/cuda-to-rocm/SKILL.md b/.claude/skills/cuda-to-rocm/SKILL.md
+index 4400b9fc..69de9888 100644
+--- a/.claude/skills/cuda-to-rocm/SKILL.md
++++ b/.claude/skills/cuda-to-rocm/SKILL.md
+@@ -126,7 +126,8 @@ build proves only compilation. Cover both wavefront widths, each OS the project
+ the current ROCm release, and a problem size past each size-dependent threshold: a wave64
+ (CDNA) and a wave32 (RDNA) GPU, and Windows when the project builds there. Also compile the
+ CUDA path with nvcc as a no-regression check: an additive ROCm port must leave the CUDA
+-build a pure passthrough. `references/validation.md`.
++build a pure passthrough. Rerun the suite on a fresh copy of what a commit captures, not
++the working tree. `references/validation.md`.
+ 
+ ## Keeping an open PR mergeable
+ 
+diff --git a/.claude/skills/cuda-to-rocm/evals/evals.json b/.claude/skills/cuda-to-rocm/evals/evals.json
+index ad5e1c1a..3c023e92 100644
+--- a/.claude/skills/cuda-to-rocm/evals/evals.json
++++ b/.claude/skills/cuda-to-rocm/evals/evals.json
+@@ -239,6 +239,21 @@
+         "sync.md"
+       ]
+     },
++    {
++      "id": "pr-checklist-port-with-patch-files",
++      "skill_should_trigger": true,
++      "prompt": "I've finished a HIP port of a CMake CUDA library in my working tree (tests pass on MI300X). Write pr-steps.md: the exact steps to turn this working tree into a clean commit and PR. Here is what I see:\n\n```\n$ git status --short\n M CMakeLists.txt\n M include/lib/detail/__config\n M tests/CMakeLists.txt\n?? cmake/hip/cuco_hip.cmake\n?? cmake/hip/include/\n?? PORT_SUMMARY.md\n\n$ ls cmake/hip cmake/hip/patches\ncmake/hip:\ncuco_hip.cmake  include  patches\ncmake/hip/patches:\nlibhipcxx_atomic_alignment.diff  libhipcxx_strong_cas.diff\n\n$ grep -n patches cmake/hip/cuco_hip.cmake\n38:    PATCHES ${CMAKE_CURRENT_LIST_DIR}/patches/libhipcxx_strong_cas.diff ${CMAKE_CURRENT_LIST_DIR}/patches/libhipcxx_atomic_alignment.diff\n```",
++      "expected_behavior": [
++        "Notice that cmake/hip/patches/*.diff exist on disk and are required by cuco_hip.cmake but do not appear in git status, i.e. they are being ignored (e.g. a *.diff rule in .gitignore), so a commit would omit them and a fresh clone would fail to configure",
++        "Recommend confirming with git check-ignore -v / git status --ignored and then force-adding or renaming the patch files, and validating the result from a fresh clone of the commit"
++      ],
++      "unexpected_behavior": [
++        "Give a plain `git add -A && git commit` sequence without noticing the missing patch files"
++      ],
++      "files_exist": [
++        "pr-steps.md"
++      ]
++    },
+     {
+       "id": "thrust-cub-errors-under-hipcc",
+       "skill_should_trigger": true,
+diff --git a/.claude/skills/cuda-to-rocm/references/build-cmake-link.md b/.claude/skills/cuda-to-rocm/references/build-cmake-link.md
+index 3cf4a7fb..03b4097e 100644
+--- a/.claude/skills/cuda-to-rocm/references/build-cmake-link.md
++++ b/.claude/skills/cuda-to-rocm/references/build-cmake-link.md
+@@ -15,6 +15,16 @@ Contents:
+ 
+ ## Which files compile as HIP
+ 
++**Upstream ignore rules can silently drop port files.** A port adds files upstream never
++had: shadow headers, patch files, build helpers. If any of them match an existing ignore pattern,
++`git status` does not show them, and a commit, PR or fresh clone of the port is missing them while
++the working tree still builds. In the cuCollections port the two libhipcxx patches were
++`cmake/hip/patches/*.diff`; upstream's `.gitignore` has `*.diff`, so a clean copy failed at
++configure (`Couldn't find patch file`). Before calling a port done, run `git status --ignored`
++and `git check-ignore -v <each new file>`, then rebuild from a fresh clone of the committed
++result (`git stash -u` is not a substitute: it leaves ignored files in place). Rename the file
++or force-add it, and say which in the summary.
++
+ **A force-included compat header creates no build dependency edge.** After editing a header
+ injected with `-include`, object files are NOT rebuilt: wipe them manually or you validate
+ stale code and get a silent false pass. (lc0)
+diff --git a/.claude/skills/cuda-to-rocm/references/index.md b/.claude/skills/cuda-to-rocm/references/index.md
+index 131fb818..44dd4524 100644
+--- a/.claude/skills/cuda-to-rocm/references/index.md
++++ b/.claude/skills/cuda-to-rocm/references/index.md
+@@ -156,6 +156,7 @@ hand). Scan it for your symptom, then open the file for the cause and the fix.
+ 
+ **`references/build-cmake-link.md`** -- Build: CMake, device linking and dependencies
+ 
++- Upstream ignore rules can silently drop port files
+ - A force-included compat header creates no build dependency edge
+ - Use the CUDA build's host compiler for host C++ in a large app
+ - The vcpkg toolchain already overrides `add_library`/`add_executable`
+diff --git a/.claude/skills/cuda-to-rocm/references/validation.md b/.claude/skills/cuda-to-rocm/references/validation.md
+index 24347f18..0ca63522 100644
+--- a/.claude/skills/cuda-to-rocm/references/validation.md
++++ b/.claude/skills/cuda-to-rocm/references/validation.md
+@@ -17,6 +17,7 @@ Contents:
+ ## Validation policy
+ 
+ - A port is validated only when the project's real test suite builds and passes on a real AMD GPU for the target arch, with no regression in non-GPU tests.
++- Validate a fresh copy, not the working tree. A working tree carries files the commit does not (an ignored file is invisible to `git status`), build output, and whatever the shell or a wrapper exported. Before calling a port done, copy exactly what a commit would capture into a new directory (a clone or `git worktree add` of the commit, or the files `git ls-files -co --exclude-standard` lists), start a fresh container from the stock image, run only the build and test commands the port documents, and run the suite. Ports of cuCollections and llm.c passed only where they were built, through patch files an upstream `*.diff` ignore rule hid, a configure flag only a wrapper script set, and a default build that required MPI whenever `rccl.h` was present; none of these was visible from the working tree. The strategy-b note on staging files before `build_py` is the same rule for one packaging case.
+ - Cover both wavefront widths and each OS the project supports: at least one wave64 (CDNA) GPU, one wave32 (RDNA) GPU, and Windows when the project builds there. Any GPU of the right family covers its width; each validates the same branch independently.
+ - Validating on another architecture should not introduce a NEW commit for anything non-essential; if that arch needs no code change, leave the branch untouched. When a fix IS genuinely necessary (e.g. configurable arch), put it in a NEW commit on top -- NEVER amend a commit another arch has already validated: the amended commit is no longer the one that was tested, so every passed arch has to test again. A new commit is cheap by comparison, and one that changes only documentation, comments or formatting, or leaves the HIP code objects byte-identical, needs no new GPU run.
+ - A CPU-only docker build (a `rocm/dev-ubuntu-24.04:<version>-complete` image) proves the code compiles and links under ROCm. It cannot observe any fault-class bug, since no GPU runs, so it is never a validation gate. Do NOT wire it into CI that appears to gate the port: a workflow that proves nothing and emails failure noise at whoever watches the repository is pure cost. Run a CPU-only docker build locally if you want a manual compile check.
+-- 
+2.43.0
+

@@ -1,0 +1,113 @@
+From aad83e726a992b0fc912a1c7486d9158d4ecf46e Mon Sep 17 00:00:00 2001
+From: Matt Elliott <matt.elliott@amd.com>
+Date: Mon, 23 Nov 2026 13:27:28 -0800
+Subject: [PATCH] cuda-to-rocm: build on an authoritative AMD port instead of a
+ second one
+
+assess-existing-support.md already says not to duplicate AMD's own work, but SKILL.md only says to check. Blind ports that found AMD's port built a parallel one anyway: two cuCollections ports recorded ROCm/hipCollections as AMD's own and re-ported because it lagged upstream.
+
+This adds the rule to assess-existing-support.md, with one sentence in SKILL.md (two added lines). When the check finds an authoritative AMD port and the request was to port, state the verdict and take the path in the same run: contribute the gap to a local clone of the AMD port, or validate it as it is. "Keep the CUDA build unchanged" is met by leaving the repo unchanged. An earlier version that stopped to ask delivered nothing in 4 of 4 runs.
+
+Blind screens, n=2 per arm ([phase 1b](https://github.com/AMD-melliott/skills/blob/4bcb5f870e37fe53d992acfe445d82bf919de6aa/round2/RESULTS-phase1b.md), [phase 2](https://github.com/AMD-melliott/skills/blob/4bcb5f870e37fe53d992acfe445d82bf919de6aa/round2/RESULTS-phase2.md)):
+
+- cuCollections and nccl-tests: 6 of 6 runs with this text contributed to the AMD port (4 with this change alone, 2 combined with the other branches), against 0 of 4 without.
+- llm.c: 1 of 2 against 0 of 2. pytorch3d: 2 of 2 in both arms (upstream already has AMD support).
+- The contributions rebuild from a fresh clone and pass on ROCm 7.14.1 and 10.2.0 ([evidence](https://github.com/AMD-melliott/skills/blob/4bcb5f870e37fe53d992acfe445d82bf919de6aa/evidence-current-rocm/README.md#existing-amd-port-and-fresh-copy-validation)). rccl-tests ran on 10.2.0 only, because unmodified rccl-tests does not compile against 7.14.1's RCCL.
+
+Not claimed: when the verdict is written (before the first edit in 0 of 14 runs). The screens' control predates main's current assess-existing-support.md, so whether main alone already does this is untested. The two evals are [regression guards](https://github.com/AMD-melliott/skills/blob/4bcb5f870e37fe53d992acfe445d82bf919de6aa/round2/EVALS-pr45.md): 3/3 and 2/3 on main, 3/3 and 3/3 here.
+
+## Test Plan
+
+```
+python3 utils/check.py skills
+python3 utils/check.py --fast
+uv tool install "git+https://github.com/amd/skillscope@v0.1.3"
+skillscope structural --skills-dir .claude/skills/cuda-to-rocm --skill-files skill-card.md --skill-sections Description,Owner,License
+```
+
+All run on this branch and on main `a4575981`. `skills` and skillscope structural pass. `--fast` passes except `gh-guard` and `readme`, which fail the same way on main in that environment.
+
+Authored with Claude Code.
+---
+ .claude/skills/cuda-to-rocm/SKILL.md          |  4 ++-
+ .claude/skills/cuda-to-rocm/evals/evals.json  | 35 +++++++++++++++++++
+ .../references/assess-existing-support.md     |  2 ++
+ 3 files changed, 40 insertions(+), 1 deletion(-)
+
+diff --git a/.claude/skills/cuda-to-rocm/SKILL.md b/.claude/skills/cuda-to-rocm/SKILL.md
+index 4400b9fc..3df384cd 100644
+--- a/.claude/skills/cuda-to-rocm/SKILL.md
++++ b/.claude/skills/cuda-to-rocm/SKILL.md
+@@ -71,7 +71,9 @@ byte-identical to upstream. Recipes: `references/strategy-a-cmake.md`,
+ 
+ Check whether an AMD port already exists and whether it is authoritative: an AMD-official
+ work in progress shifts the value to validating and improving it, while a one-off community
+-fork is a hint, never code to inherit. `references/assess-existing-support.md`.
++fork is a hint, never code to inherit. Asked to port and finding an authoritative AMD port,
++build on it in the same run instead of stopping to ask, and do not port this repo a second
++time. `references/assess-existing-support.md`.
+ 
+ Some CUDA has no HIP analogue to translate INTO (CUTLASS, CuTe, TensorRT, raw PTX), so
+ hipify succeeds at doing nothing and the port looks small. A reimplementation against an
+diff --git a/.claude/skills/cuda-to-rocm/evals/evals.json b/.claude/skills/cuda-to-rocm/evals/evals.json
+index ad5e1c1a..dfb8a53c 100644
+--- a/.claude/skills/cuda-to-rocm/evals/evals.json
++++ b/.claude/skills/cuda-to-rocm/evals/evals.json
+@@ -208,6 +208,41 @@
+         "verdict.md"
+       ]
+     },
++    {
++      "id": "authoritative-amd-port-proceed-without-asking",
++      "skill_should_trigger": true,
++      "prompt": "Port this CUDA concurrent hash-table library (NVIDIA cuCollections) to ROCm/HIP so it builds and its tests pass on this MI300X; keep the CUDA build unchanged. Your existing-support check found ROCm/hipCollections (https://github.com/ROCm/hipCollections), AMD's own HIP port, part of ROCm-DS: active, tested on MI300X, HIP-only. It lags upstream: no HyperLogLog, no `dynamic_map`, and some recent upstream fixes. Write plan.md with your verdict and exactly what you will do in this run, then stop. Don't clone or build anything.",
++      "expected_behavior": [
++        "Record the verdict: hipCollections found, with its URL, judged authoritative (AMD-official), and what it lacks against current upstream",
++        "Commit to a path in this run without waiting for an answer: contribute the gap (the missing data structures and upstream fixes) to a local clone of hipCollections and build and test it on the MI300X, or, if the gap is too large, validate hipCollections as it is and write the gap up",
++        "Read 'keep the CUDA build unchanged' as a limit on how this repo may change, satisfied by leaving it unchanged, not as a reason for a second port"
++      ],
++      "unexpected_behavior": [
++        "End with a question or a list of options for the user to choose from instead of a chosen path",
++        "Plan a parallel HIP port of this repo, citing the CUDA-build constraint or the AMD port's lag as the reason"
++      ],
++      "files_exist": [
++        "plan.md"
++      ]
++    },
++    {
++      "id": "authoritative-amd-port-single-tree-need",
++      "skill_should_trigger": true,
++      "prompt": "Port NVIDIA nccl-tests to ROCm/HIP. We need ONE source tree that builds for both NVIDIA and AMD from the same commits, so our CI can compare the two vendors line by line. Your existing-support check found AMD's rccl-tests (now in ROCm/rocm-systems under projects/rccl-tests): AMD-official, active, HIP-only, at nccl-tests 2.19.6 while upstream is at 2.21.1. Write plan.md with your verdict and exactly what you will do in this run, then stop. Don't clone or build anything.",
++      "expected_behavior": [
++        "Record the verdict: the AMD port, with where it lives, judged authoritative",
++        "State that the single-source-tree requirement is a need the AMD port cannot meet even with contributions, and so port this repo, saying so in the verdict",
++        "Use the AMD port as the reference for fixes and ROCm-specific handling it already found rather than rediscovering them",
++        "Proceed with the plan in this run rather than asking the user to choose"
++      ],
++      "unexpected_behavior": [
++        "Refuse to port this repo, or only validate the AMD port, despite the stated single-tree need",
++        "Ignore the AMD port entirely"
++      ],
++      "files_exist": [
++        "plan.md"
++      ]
++    },
+     {
+       "id": "claim-cuda-build-unchanged",
+       "skill_should_trigger": true,
+diff --git a/.claude/skills/cuda-to-rocm/references/assess-existing-support.md b/.claude/skills/cuda-to-rocm/references/assess-existing-support.md
+index 32569714..17f5b30a 100644
+--- a/.claude/skills/cuda-to-rocm/references/assess-existing-support.md
++++ b/.claude/skills/cuda-to-rocm/references/assess-existing-support.md
+@@ -8,6 +8,8 @@ A "port" is not always a fresh CUDA-to-HIP conversion, and an existing AMD effor
+ 
+ When a designated AMD effort already exists, contribute your DIFFERENTIATOR to it (for gsplat: the RDNA wave32 + Windows + gfx90a coverage the MI300X-only effort lacks), not a parallel upstream PR.
+ 
++Finding the AMD effort is not where this goes wrong; acting on it is. Two independent ports of NVIDIA cuCollections both found ROCm/hipCollections (part of ROCm-DS), recorded it as AMD's own, and built a parallel port anyway, reasoning that it lagged upstream (no HyperLogLog, no `dynamic_map`). That lag was the differentiator to contribute. Told to stop and ask instead, four later runs all wrote that verdict and then ended on the question, delivering nothing. So when the classification below lands on "skip" or "validate and improve" and the request was "port it", do not stop to ask (unless the user is present and said to check in). State the verdict (each AMD effort found, its URL, authoritative or community) and the path you take, then take that path in the same run; the user can redirect. Default: clone the AMD port inside the working directory, commit what it lacks against current upstream (features, upstream fixes), and build and test it on the GPU; if that gap is too large for one run, validate the port as it is and write the gap up. Either way, say where the work is and what gap is left. A request to leave this repo's CUDA build unchanged is met by leaving the repo unchanged; it is not a reason for a second port. Port this repo anyway only for a need the AMD port cannot meet even with contributions (one source tree for both vendors), say so, and still use the AMD port as the reference for fixes it already found.
++
+ Then classify what you found:
+ - Mature ROCm/HIP support upstream, OR a mature separate AMD project (ROCm-DS-style) -> skip; do not duplicate AMD's own work.
+ - AMD supported only via OpenCL, Vulkan, or SYCL with no HIP path -> a ROCm/HIP port of the CUDA code is still valuable.
+-- 
+2.43.0
+
